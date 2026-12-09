@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recap Học Tập & Ứng Dụng Final — Aladdin x Duy Muối (2027)</title>
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-alt: #F1F5F9;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --text-light: #64748B;
+      --teal: #0F766E;
+      --teal-bg: #CCFBF1;
+      --teal-soft: #F0FDFA;
+      --amber: #B45309;
+      --amber-bg: #FEF3C7;
+      --emerald: #047857;
+      --emerald-bg: #D1FAE5;
+      --rose: #BE123C;
+      --rose-bg: #FFE4E6;
+      --blue: #1D4ED8;
+      --blue-bg: #DBEAFE;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--teal);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      transition: all .15s;
+    }
+    .nav-links a:hover {
+      background: var(--teal-bg);
+      color: var(--teal);
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F0FDFA 60%, #ECFEFF 100%);
+      border: 1px solid #CCFBF1;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+    }
+    .hero-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .badge-teal { background: var(--teal-bg); color: var(--teal); border-color: #99F6E4; }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); border-color: #FDE68A; }
+    .badge-rose { background: var(--rose-bg); color: var(--rose); border-color: #FECDD3; }
+    .badge-emerald { background: var(--emerald-bg); color: var(--emerald); border-color: #A7F3D0; }
+    .badge-blue { background: var(--blue-bg); color: var(--blue); border-color: #BFDBFE; }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      line-height: 1.25;
+      color: var(--text);
+    }
+    .hero p {
+      margin: 0 0 18px;
+      color: var(--text-muted);
+      max-width: 900px;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-num {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--teal);
+      line-height: 1.2;
+    }
+    .kpi-num.warn { color: var(--rose); }
+    .kpi-label {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Sections */
+    .section {
+      margin-top: 32px;
+      scroll-margin-top: 68px;
+    }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+    }
+    .section-header h2 {
+      margin: 0;
+      font-size: 20px;
+      color: var(--text);
+    }
+    .section-sub {
+      font-size: 13px;
+      color: var(--text-light);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      margin-bottom: 16px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Funnel 5A & Ads Order */
+    .ads-flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .ads-step {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: var(--surface);
+      position: relative;
+    }
+    .ads-step.primary {
+      background: var(--teal-soft);
+      border: 2px solid var(--teal);
+    }
+    .ads-step .step-title {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+    .ads-step:not(.primary) .step-title { color: var(--text); }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .filter-btn:hover { background: var(--surface-alt); }
+    .filter-btn.active {
+      background: var(--teal);
+      color: #FFFFFF;
+      border-color: var(--teal);
+    }
+
+    /* Concept Cards */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 14px;
+    }
+    .concept-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .concept-card.hidden { display: none; }
+    .concept-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .concept-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+    .concept-meta {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .concept-block {
+      font-size: 13px;
+      color: var(--text-muted);
+      background: var(--bg);
+      border-radius: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+    }
+    .concept-block strong { color: var(--text); }
+    .concept-vn {
+      font-size: 13px;
+      background: var(--amber-bg);
+      border: 1px solid #FDE68A;
+      color: #78350F;
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    details.samples {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+    }
+    details.samples summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--teal);
+    }
+    details.samples ul {
+      margin: 6px 0 8px;
+      padding-left: 18px;
+    }
+    details.samples li { margin-bottom: 6px; }
+    .sample-group-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 8px 0 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .sample-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 5px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid #99F6E4;
+      margin-left: 4px;
+      white-space: nowrap;
+    }
+    .sample-link:hover {
+      background: var(--teal-bg);
+      text-decoration: none;
+    }
+    .sample-note {
+      color: var(--text-light);
+      font-style: italic;
+    }
+
+    /* Q&A Cards */
+    .qa-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .qa-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 10px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .qa-card.hidden { display: none; }
+    .qa-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .qa-q {
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .qa-a {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+    .qa-takeaway {
+      font-size: 13px;
+      background: var(--emerald-bg);
+      color: #065F46;
+      padding: 6px 10px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    /* Action Checklist */
+    .action-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .action-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--teal);
+      cursor: pointer;
+    }
+    .action-item.done .action-title {
+      text-decoration: line-through;
+      color: var(--text-light);
+    }
+
+    .callout {
+      background: var(--teal-soft);
+      border: 1px solid #99F6E4;
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: #134E4A;
+      font-size: 13.5px;
+      margin-bottom: 14px;
+    }
+    .callout-warn {
+      background: var(--rose-bg);
+      border: 1px solid #FECDD3;
+      color: #881337;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      margin-bottom: 14px;
+    }
+
+    .ts-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    ul.clean { margin: 6px 0; padding-left: 18px; }
+    ul.clean li { margin-bottom: 5px; }
+
+    .print-btn {
+      background: var(--teal);
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .print-btn:hover { opacity: 0.92; }
+
+    @media print {
+      .topbar, .filter-bar, .print-btn { display: none !important; }
+      body { background: #FFFFFF; font-size: 12px; }
+      .container { max-width: 100%; padding: 0; }
+      .concept-card.hidden, .qa-card.hidden { display: flex !important; }
+      .qa-card.hidden { display: block !important; }
+      .card, .concept-card, .qa-card, .action-item, .table-wrap {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+      details.samples { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-title">Aladdin × Duy Muối · Recap Xây Kênh TikTok 2027 (FINAL)</div>
+      <nav class="nav-links">
+        <a href="#sec-exec">1. Tóm tắt & Ma trận Brand</a>
+        <a href="#sec-framework">2. Khung 5A & Ads 2027</a>
+        <a href="#sec-18">3. 18 Kiểu Nhà Hàng</a>
+        <a href="#sec-qa">4. 17 Q&A & Khám kênh</a>
+        <a href="#sec-actions">5. Action Items P0–P2</a>
+      </nav>
+      <button class="print-btn" onclick="window.print()">In / Xuất PDF</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-badges">
+        <span class="badge badge-teal">Hợp nhất 3 nguồn: Ghi âm 07/12/2026 + Slide 10 trang + Playbook 18 kiểu</span>
+        <span class="badge badge-emerald">Nền sáng · Standalone HTML</span>
+        <span class="badge">Long Wang · WUFU · Tian Long · BTQM · Khèn Nướng · GMaster</span>
+      </div>
+      <h1>Recap Học Tập & Ứng Dụng Final: Chiến Lược Xây Kênh TikTok Aladdin 2027</h1>
+      <p>Tài liệu chuẩn hoá toàn bộ tư duy phễu 5A từ buổi tư vấn 02:01:09 với chuyên gia Duy Muối (DC Media / makeviral.pro), đối chiếu đầy đủ slide gốc và bộ cẩm nang <strong>"Giấu mặt không có nghĩa là giấu giọng: 18 kiểu làm nội dung cho nhà hàng"</strong>.</p>
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <div class="kpi-num warn">30–40tr → 6–7tr</div>
+          <div class="kpi-label">Tổng view/tháng sụt giảm do thiếu tuyến "Nuôi nhân vật" sau sóng đầu</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num warn">0% TikTok · 100% FB</div>
+          <div class="kpi-label">Chuyển đổi trên TikTok hiện thiếu hẳn nội dung tầng chốt đơn A4–A5</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">80% Ads → A3</div>
+          <div class="kpi-label">Ưu tiên tệp đã tim, bình luận, lưu, follow trước khi đẩy người lạ</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">14,6M & 532,6K</div>
+          <div class="kpi-label">Benchmark thật của chính Aladdin: Diễm Long Wang (g1) & Tổng bếp Tian Long (g2)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1 -->
+    <section id="sec-exec" class="section">
+      <div class="section-header">
+        <h2>1. Tóm tắt điều hành: Rủi ro 2027, 4 Xu hướng & Ma trận Brand Aladdin</h2>
+        <span class="section-sub">Nguồn: Slide 3, Slide 5 & Ghi âm File 1–2</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>5 Rủi ro của năm 2027 (Slide 3)</h3>
+          <div class="table-wrap" style="margin-bottom:0">
+            <table>
+              <thead><tr><th>Rủi ro</th><th>Chuyện gì đang xảy ra</th><th>Hệ quả</th></tr></thead>
+              <tbody>
+                <tr><td><strong>View tự nhiên giảm</strong></td><td>Video thường từ vài chục nghìn view còn vài nghìn</td><td>Kéo khách đắt hơn, tăng follow khó</td></tr>
+                <tr><td><strong>Quảng cáo toàn kênh</strong></td><td>Đối thủ bỏ tiền giành khách tiềm năng của bạn</td><td>Không chạy ads vẫn mất khách</td></tr>
+                <tr><td><strong>Siết nội dung không gốc</strong></td><td>Reup, xào lại, chạy nhiều kênh, nội dung rẻ tiền bị phạt nặng</td><td>Hết thời được cho qua <em>(xào AI cần đổi &gt;30% source mới)</em></td></tr>
+                <tr><td><strong>AI làm nội dung na ná</strong></td><td>Ai cũng làm được video, không còn hiếm <em>(15% học viên workshop là chủ quán)</em></td><td>Cạnh tranh, khán giả ghét chiêu trò</td></tr>
+                <tr><td><strong>Tìm kiếm bằng AI</strong></td><td>Người xem hỏi AI là có câu trả lời</td><td>Không cần bấm vào kênh của bạn nữa</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>4 Xu hướng lớn & 7 Điểm vỡ cốt lõi (Slide 5 + Ghi âm)</h3>
+          <div class="grid-4" style="grid-template-columns: repeat(2, 1fr); margin-bottom: 12px;">
+            <div class="concept-block"><strong>1. Nội dung gốc</strong><br>Traffic rời reup, về tay người làm gốc & có "hơi thở con người".</div>
+            <div class="concept-block"><strong>2. Fan cứng</strong><br>1 fan cứng nặng hơn cả trăm người qua đường.</div>
+            <div class="concept-block"><strong>3. Kênh thuần shop</strong><br>Biến mất dần. Kênh nào cũng cần người thật đứng sau.</div>
+            <div class="concept-block"><strong>4. Ads theo tầng</strong><br>Quảng cáo đẩy cho người đã quen mình trước, người lạ sau.</div>
+          </div>
+          <ul class="clean" style="font-size:13.5px; color:var(--text-muted)">
+            <li><strong>Giai đoạn nhập nhèm chỉ còn ~6 tháng:</strong> phải tách video kéo tệp A1–A3 khỏi video bán hàng A4–A5 <span class="ts-pill">00:08:21</span>.</li>
+            <li><strong>Tin đồn Ads làm flop là ảo giác:</strong> chỉ chết khi kênh mới chưa có A1–A3 mà nhảy cóc chạy thẳng A4–A5 <span class="ts-pill">00:22:57</span>.</li>
+            <li><strong>2 luồng traffic độc lập:</strong> Giải trí (viral rộng) vs Kiến thức (3–5p, ~500–1K tim) không đè lên nhau <span class="ts-pill">00:16:56</span>.</li>
+            <li><strong>Traffic thật vs Traffic giả:</strong> 10K–100K view ra comment hỏi món/đặt bàn hơn 1M view hài vô nghĩa; tránh bẫy Agency 100K follow <span class="ts-pill">01:40:52</span>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Ma trận định hướng chiến lược theo Thương hiệu Aladdin</h3>
+        <div class="table-wrap" style="margin-bottom:0">
+          <table>
+            <thead>
+              <tr>
+                <th>Thương hiệu</th>
+                <th>Chẩn đoán hiện trạng</th>
+                <th>Kiểu nội dung ưu tiên (Bộ 18 kiểu)</th>
+                <th>Trọng tâm triển khai & Phễu 5A</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Long Wang & Diễm</strong><br><span class="badge badge-teal">@thudiemlongwangpnt</span></td>
+                <td>Rất mạnh A1–A2 (14,6M & 1,8M view), khách tỉnh xa tới gặp Diễm, nhưng thiếu hẳn A4–A5; có 1 kênh test Long Wang chưa có view.</td>
+                <td>Giữ <code>g1</code>, <code>g3</code>; bổ sung <code>g8</code> (combo/giá), <code>l9</code> (gặp fan thật tại bàn), <code>l4</code> (hỗ trợ khai trương).</td>
+                <td><strong>Kỷ luật 10 ngày trước CTKM/khai trương có 10 content A4–A5.</strong> Giữ signature giọng nói & khẩu trang; game mật mã ẩn O2O; gửi kênh không view test lại.</td>
+              </tr>
+              <tr>
+                <td><strong>WUFU</strong><br><span class="badge badge-amber">Siêu thị lẩu tự chọn</span></td>
+                <td>Kênh marketing tự quay bị thuần quảng cáo; quản lý vest trắng & Ông chú Wufu hơi "khệ khạng", view ~1K; 2 bạn WUFU Xinh Xỉu diễn hài gượng.</td>
+                <td><code>g1</code> biến thể (<strong>POV gắn xe đẩy</strong>), <code>g5</code> + xếp tủ (điện thoại quay cận), <code>g8</code> tính khay 19k–79k; <code>g4/l7</code> đổi sang text + chữ đời thường.</td>
+                <td>Tách 1 kênh <strong>quy trình nhà hàng</strong> (AI edit 100%). Quản lý vest trắng dùng <strong>tuyến đối lập</strong> (gắt nhân viên mới vs hiền khách). Khi có A4–A5 mở "Xe của TikToker".</td>
+              </tr>
+              <tr>
+                <td><strong>Tian Long & Khèn Nướng</strong><br><span class="badge badge-emerald">@vinhtongtianlong.aladdin</span></td>
+                <td>Kênh cắt thịt cũ từng flop do trộn check-in; bếp ngại nói (anh Nha, anh Phở); tổng bếp trưởng đã chứng minh view cực tốt (532,6K & 434,9K).</td>
+                <td><strong><code>g2</code> POV cắt thịt</strong> (dẻ sườn, lõi vai, lõi cổ, gầu), <strong><code>l1</code> Check var bếp</strong>, <strong><code>g6</code> Nhập bò tươi</strong>, <strong><code>l5</code> Chỉ cách ăn</strong>.</td>
+                <td>Tách kênh chuyên cắt thịt thống nhất 1 format (quay suông không cần thoại); đặt <strong>2–3 góc máy</strong> lấy source vệ tinh; nối vũ trụ bằng thoại đầu clip.</td>
+              </tr>
+              <tr>
+                <td><strong>Bò Tơ Quán Mộc</strong><br><span class="badge">Khách kỹ tính</span></td>
+                <td>Bếp nhập Nhà nước khó quay đẹp; setup rau không phải món chính; băn khoăn có nên làm tiểu phẩm hài như Anh Bảy Mới / Ba Ba Chấm.</td>
+                <td><strong><code>g1</code> biến thể (POV góc quay ra món thành phẩm tới bàn khách)</strong>, Storytelling (<code>l2</code>/<code>l8</code>), <strong>Trend intro đồng loạt toàn chuỗi</strong>, <code>l3</code> xử lý phản hồi, <code>g7</code> quán kín bàn.</td>
+                <td>Tránh góc bếp khó quay bằng cảnh POV ra món thành phẩm nóng hổi tới bàn khách; không chạy theo tiểu phẩm hài gây Traffic giả; thống nhất 1 động tác intro toàn chuỗi (kiểu quán Thần Tài); đo chuyển đổi qua comment đặt bàn.</td>
+              </tr>
+              <tr>
+                <td><strong>GMaster & Xưởng/FMCG</strong></td>
+                <td>Nướng Trần Thái Tông; cuối buổi nhắc mảng xưởng cũ dựng kênh vệ tinh & sản phẩm sụn tiêu/bò đóng gói.</td>
+                <td><code>g5</code> Cận món nướng bật tiếng, <code>g6</code> Sơ chế, <code>l5</code> Mẹo nướng từng phần thịt.</td>
+                <td>Áp dụng quy trình kho suột quay thô + AI xào (&gt;30% mới tinh) cho kênh vệ tinh xưởng.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section id="sec-framework" class="section">
+      <div class="section-header">
+        <h2>2. Khung tư duy 5A, Quảng cáo theo tầng & 4 Hướng đi 2027</h2>
+        <span class="section-sub">Nguồn: Slide 6, 7, 9, 10 & Công thức thực chiến từ buổi họp</span>
+      </div>
+
+      <div class="card">
+        <h3>Phễu 5 Tầng khán giả (5A — ĐH Bắc Kinh) & 4 Nhóm nội dung + KPI đo lường (Slide 6 & 10)</h3>
+        <div class="callout">
+          <strong>Nguyên tắc tối thượng (Slide 10):</strong> Mỗi video chỉ chọn <strong>một mục đích</strong> (Hiển thị / Kéo khách / Chốt đơn / Hình tượng). <strong>Chưa có niềm tin thì đừng gắn giỏ hàng</strong> hay đọc giá combo ngay câu đầu.
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tầng 5A (Slide 6)</th>
+                <th>Họ là ai & Dấu hiệu nhận biết</th>
+                <th>Nhóm nội dung (Slide 10)</th>
+                <th>Nhiệm vụ & Chỉ số cần nhìn (KPI)</th>
+                <th>Lưu ý áp dụng tại Aladdin</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>A1 · Biết tới</strong></td>
+                <td>Đã xem video/live nhưng chưa ấn tượng (lướt qua, dừng vài giây)</td>
+                <td><strong>Hiển thị</strong></td>
+                <td>Gom A1 đúng tệp · <em>Lượt xem, tỷ lệ xem hết</em></td>
+                <td>Tuyệt đối không bán hàng; dùng POV, hook sốc thị giác (3s cắt sau khi quay thô), câu chuyện lịch sử bò Wagyu.</td>
+              </tr>
+              <tr>
+                <td><strong>A2 · Bị thu hút</strong></td>
+                <td>Có thiện cảm ban đầu, xem lâu, lướt trúng nhiều lần</td>
+                <td rowspan="2" style="vertical-align:middle; background:var(--teal-soft)"><strong>Kéo khách</strong></td>
+                <td rowspan="2" style="vertical-align:middle; background:var(--teal-soft)">Đưa A1 lên A2, A3 để chủ động hỏi · <em>Tim, bình luận, tin nhắn, lượt lưu</em></td>
+                <td rowspan="2" style="vertical-align:middle; background:var(--teal-soft)">Hâm nóng <strong>3–7 ngày</strong> trước khi bán bằng content gom A3; trả lời thắc mắc, tạo sự đối lập & cảm xúc.</td>
+              </tr>
+              <tr>
+                <td><strong>A3 · Hỏi han</strong></td>
+                <td>Chủ động tim, bình luận, nhắn tin, lưu, vào nhóm fan</td>
+              </tr>
+              <tr>
+                <td><strong>A4 · Hành động</strong></td>
+                <td>Đặt mua, dùng voucher, để lại liên hệ, hoàn tất giao dịch</td>
+                <td><strong>Chốt đơn</strong></td>
+                <td>Biến thành A4 giao dịch ngay · <em>Tỷ lệ chuyển đổi, doanh số</em></td>
+                <td>Video ngắn gọn nói thẳng combo/địa điểm; trước CTKM 10 ngày có 10 clip; tách clip bán riêng chạy Ads Fanpage.</td>
+              </tr>
+              <tr>
+                <td><strong>A5 · Ủng hộ</strong></td>
+                <td>Mua lại, giới thiệu người khác, đánh giá tốt</td>
+                <td><strong>Hình tượng</strong></td>
+                <td>Làm sâu niềm tin lên A5 · <em>Follow, fan cứng, tỷ lệ mua lại</em></td>
+                <td>"Nuôi nhân vật" (Cô dâu 8 tuổi), game mật mã ẩn hàng tháng, Diễm quay gặp fan thật tại bàn (<code>l9</code>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top:18px">Quảng cáo đẩy cho ai trước? (Slide 7) & 4 Hướng đi 2027 (Slide 9)</h3>
+        <div class="ads-flow">
+          <div class="ads-step primary">
+            <div class="step-title">1. Nhóm A3 (~80% ngân sách)</div>
+            <div style="font-size:13px; color:var(--text-muted)">Đã tim, bình luận, lưu, follow, trong group/fanpage. <strong>Dễ mua nhất.</strong></div>
+          </div>
+          <div class="ads-step">
+            <div class="step-title">2. Nhóm A2</div>
+            <div style="font-size:13px; color:var(--text-muted)">Đã xem nhiều video, có thiện cảm ban đầu.</div>
+          </div>
+          <div class="ads-step">
+            <div class="step-title">3. Nhóm A1</div>
+            <div style="font-size:13px; color:var(--text-muted)">Mới lướt qua, ấn tượng chưa sâu.</div>
+          </div>
+          <div class="ads-step">
+            <div class="step-title">4. Người lạ</div>
+            <div style="font-size:13px; color:var(--text-muted)">Traffic công cộng, fan đối thủ. <strong>Khó mua nhất.</strong></div>
+          </div>
+        </div>
+        <p style="font-size:13px; color:var(--rose); margin:6px 0 14px"><em>Nguyên lý Slide 7: "Không có sẵn tệp A1 đến A3 thì chạy quảng cáo vừa đắt vừa kém."</em></p>
+
+        <div class="grid-4">
+          <div class="concept-block"><strong>Hướng 1 · Video phổ thông</strong><br>AI lo bản nháp (xào cần &gt;30% source mới). Góc nhìn & khung sườn phải của mình.</div>
+          <div class="concept-block"><strong>Hướng 2 · Bán bằng người</strong><br>Khách mua vì thích mình thì ít ép giá, mua lại nhiều. Giữ "hơi thở con người".</div>
+          <div class="concept-block"><strong>Hướng 3 · Mỗi video 1 việc</strong><br>Hiển thị, kéo khách, chốt đơn, hình tượng. Chỉ chọn một.</div>
+          <div class="concept-block" style="background:var(--amber-bg); border-color:#FDE68A"><strong>Hướng 4 · Hâm nóng trước</strong><br>Trước khi bán 3–7 ngày, đăng nội dung gom tệp A3.</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Công thức thực chiến: Nuôi nhân vật, Vũ trụ KOL & Hook 3s</h3>
+          <ul class="clean" style="font-size:13.5px; color:var(--text-muted)">
+            <li><strong>"Nuôi nhân vật" (kiểu Cô dâu 8 tuổi):</strong> Kênh tụt view sau sóng đầu vì nhân vật đứng yên. Hãy cài lộ trình: học kỹ năng mới <strong>10 ngày</strong> (chuỗi 10 ngày triệu view), thăng tiến đi training cơ sở mới, vai <strong>thanh tra VSATTP kiểu Haidilao</strong> cầm ống nghiệm phạt tại chỗ, hoặc Diễm đổi vai khách hàng khi khai trương <span class="ts-pill">01:53:00–01:58:04</span>.</li>
+            <li><strong>Vũ trụ KOL nội bộ:</strong> Diễm sang hỗ trợ khai trương WUFU/brand mới; đầu bếp Tian Long cắt thịt lồng thoại quản lý sang dặn phần thịt để kéo chéo <span class="ts-pill">00:24:56, 00:32:39</span>.</li>
+            <li><strong>Hook 3 giây không bị bí:</strong> Đừng nghĩ hook trước lúc bấm máy kẻo tù. Hãy quay trọn quá trình từ đầu đến cuối → cắt <strong>3 giây đắt nhất</strong> đưa lên đầu <span class="ts-pill">01:34:36</span>.</li>
+            <li><strong>Trend intro chuỗi (Quán Thần Tài 2000):</strong> Đơn giản, dễ nhớ, lặp lại 100% đầu clip (vái ban Thần Tài + bill dán kín tường → mở 2 quán) <span class="ts-pill">01:15:51</span>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Công cụ AI, Douyin CCCD, Douchacha & Livestream A3+</h3>
+          <ul class="clean" style="font-size:13.5px; color:var(--text-muted)">
+            <li><strong>Đăng ký Douyin bằng CCCD Việt Nam:</strong> Vào mục mã ảnh, chụp ảnh CCCD gửi lên (không gõ số tay), duyệt sau <strong>24 giờ</strong> — bỏ chi phí thuê SIM TQ 5tr/năm <span class="ts-pill">01:20:32</span>.</li>
+            <li><strong>Douchacha & Kalodata:</strong> Lọc ngách nhà hàng/ăn uống trong 24h qua (soi cả clip <strong>~23.000 tim</strong>), xuất dữ liệu cho AI tổng hợp hàng ngày. Không thể cắm AI tự quét trend TikTok trực tiếp <span class="ts-pill">00:36:56, 01:18:39</span>.</li>
+            <li><strong>AI (Claude) đúng chỗ:</strong> Giao việc trực tiếp 1-1: viết tiêu đề, chọn hook 3s, trực fanpage, xào clip (&gt;30% source mới); nhưng AI không thay được "hơi thở con người" (ngáp, thở dài) và chưa viết được kịch bản hài <span class="ts-pill">00:11:21, 01:03:18</span>.</li>
+            <li><strong>Livestream & Game O2O:</strong> Live chỉ dùng từ <strong>A3 trở xuống</strong> vào khung giờ cố định, ưu tiên kiểu <strong>thủ thỉ tâm sự</strong> lúc nghỉ ca/xếp đũa (tránh live thái thịt dính máu). Kết hợp game <strong>mật mã ẩn</strong> đổi hàng tháng kéo khách tới quán <span class="ts-pill">01:28:23, 01:46:50</span>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section id="sec-18" class="section">
+      <div class="section-header">
+        <h2>3. Cẩm nang 18 Kiểu Làm Nội Dung Cho Nhà Hàng ("Giấu mặt không có nghĩa là giấu giọng")</h2>
+        <span class="section-sub">Nguồn: Claude Artifact Duy Muối gửi bổ sung (bao gồm case nội bộ Long Wang & Tian Long)</span>
+      </div>
+
+      <div class="card">
+        <h3>Luật chung (Giữ cho cả 18 kiểu) · Bắt đầu theo vai trò · 6 Lỗi hay gặp</h3>
+        <div class="grid-2" style="margin-bottom:14px">
+          <div class="concept-block">
+            <strong>Hình ảnh (6 luật):</strong>
+            <ul class="clean">
+              <li><strong>2 giây đầu</strong> là món to, lạ hoặc nhiều màu. Mặt người ra sau.</li>
+              <li>Mỗi khung 1 chủ thể, và <strong>phải có thứ đang động</strong> (khói, hơi nóng, lửa, rưới sốt).</li>
+              <li>Cận sát món (dùng <strong>điện thoại</strong>, Action Cam quay cận rất kém); quay đeo máy dùng <strong>0.5x</strong>.</li>
+              <li>Camera gốc, màu thật, không filter, không sticker. Đèn quán chỉnh ấm.</li>
+              <li>Nói "tươi/ngon" thì khung kế phải cắt ngay sang <strong>bằng chứng</strong> (khay thịt mới cắt, hàng về).</li>
+              <li>Đừng quay sang trọng quá dễ khiến khách tưởng đắt; cảnh thật có khói lửa dễ vào hơn.</li>
+            </ul>
+          </div>
+          <div class="concept-block">
+            <strong>Âm thanh (5 luật) & Cảm xúc (5 luật):</strong>
+            <ul class="clean">
+              <li><strong>Giữ tiếng gốc</strong> (xèo, dao thớt, tiếng quán); <strong>giấu mặt nhưng không giấu giọng</strong>.</li>
+              <li>Lời là phản ứng thật tại chỗ, có <strong>1 câu cửa miệng lặp lại</strong> để nhận diện kênh; nhạc nhỏ hơn lời.</li>
+              <li>Mỗi video chỉ cho <strong>1 lý do tới quán</strong> (món này / người này / giá này / sự sạch sẽ này).</li>
+              <li>Thèm (<code>g2, g5, g6</code>) · Tin (<code>g3, l1, l3</code>) · Vui (<code>g1, l6</code>) · Tò mò (<code>g4, l4</code>) · Thương (<code>l2, l8</code>).</li>
+              <li><strong>Đông khách là bằng chứng mạnh nhất</strong> — chèn vài giây quán kín bàn vào mọi kiểu.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="table-wrap" style="margin-bottom:0">
+            <table>
+              <thead><tr><th>Người quay</th><th>Bắt đầu bằng</th><th>Vì sao</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Phục vụ</strong></td><td><code>g1</code> POV phục vụ tại bàn</td><td>Đứng bàn sẵn, chỉ đeo máy, không lộ mặt, không cần diễn.</td></tr>
+                <tr><td><strong>Đầu bếp</strong></td><td><code>g2</code> POV cắt thịt</td><td>Tay nghề là nội dung. Ngày nào cũng cắt thịt, không cạn đề tài.</td></tr>
+                <tr><td><strong>Quản lý</strong></td><td><code>g3</code> Check đầu ca → <code>l1</code> Check var bếp</td><td>Việc vốn làm mỗi ca. Giấu mặt trước, quen máy rồi lộ mặt.</td></tr>
+                <tr><td><strong>Chủ quán</strong></td><td><code>l3</code> Xử lý khách chê, <code>l8</code> Người nhà</td><td>Chỉ chủ mới có quyền nhận lỗi/quyết tại bàn. Ngại nói thì để người nhà nói.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout-warn" style="margin-bottom:0">
+            <strong>6 Lỗi hay gặp của kênh quán ăn (rà soát lại toàn hệ thống Aladdin):</strong>
+            <ol style="margin:6px 0 0; padding-left:18px; font-size:13px">
+              <li>Chỉ ghép nhạc với cảnh quán, không người, không chuyện.</li>
+              <li>Đọc giá combo, gắn voucher ngay câu đầu.</li>
+              <li>Tiểu phẩm, trend không dính gì tới món và quán.</li>
+              <li>Than ế thường xuyên <em>(50 video mới nên có 1)</em>.</li>
+              <li>Lộ mặt mà không nói, hoặc thuê người khác lồng giọng: bán được hàng nhưng không có fan.</li>
+              <li>Chủ trẻ quay kiểu sếp đi tuần.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="concept-filters">
+        <span style="font-weight:700; font-size:13px; color:var(--text-muted)">Lọc nhanh 18 kiểu:</span>
+        <button class="filter-btn active" data-filter="all">Tất cả (18)</button>
+        <button class="filter-btn" data-filter="giau">Giấu mặt (9)</button>
+        <button class="filter-btn" data-filter="lo">Lộ mặt (9)</button>
+        <button class="filter-btn" data-filter="role:Phục vụ">Phục vụ</button>
+        <button class="filter-btn" data-filter="role:Đầu bếp">Đầu bếp</button>
+        <button class="filter-btn" data-filter="role:Quản lý">Quản lý</button>
+        <button class="filter-btn" data-filter="role:Chủ quán">Chủ quán</button>
+      </div>
+
+      <div class="concept-grid" id="concept-grid"></div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section id="sec-qa" class="section">
+      <div class="section-header">
+        <h2>4. 17 Tình huống Q&A & Khám kênh trực tiếp cho Aladdin</h2>
+        <span class="section-sub">Lọc theo thương hiệu / chủ đề để đội ngũ từng brand nghe lại đúng đoạn</span>
+      </div>
+
+      <div class="filter-bar" id="qa-filters">
+        <span style="font-weight:700; font-size:13px; color:var(--text-muted)">Lọc theo nhóm:</span>
+        <button class="filter-btn active" data-qa="all">Tất cả (17)</button>
+        <button class="filter-btn" data-qa="hethong">Toàn hệ thống</button>
+        <button class="filter-btn" data-qa="longwang">Long Wang & Diễm</button>
+        <button class="filter-btn" data-qa="wufu">WUFU</button>
+        <button class="filter-btn" data-qa="tianlong">Tian Long & Khèn Nướng</button>
+        <button class="filter-btn" data-qa="btqm">Bò Tơ Quán Mộc</button>
+        <button class="filter-btn" data-qa="ai_live">AI & Livestream</button>
+      </div>
+
+      <div class="qa-list" id="qa-list"></div>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section id="sec-actions" class="section">
+      <div class="section-header">
+        <h2>5. Danh sách Action Items Áp dụng Ngay (P0 → P2)</h2>
+        <span class="section-sub">Tích chọn để theo dõi tiến độ triển khai nội bộ (lưu cục bộ trên trình duyệt)</span>
+      </div>
+
+      <div id="action-list"></div>
+
+      <div class="card" style="margin-top:16px">
+        <h3>Phụ lục: Tài liệu hẹn nhận tiếp từ Duy Muối & Ghi chú xác minh</h3>
+        <ul class="clean" style="font-size:13.5px; color:var(--text-muted)">
+          <li><strong>Đã hoàn tất ghép 100% từ Slide & Playbook:</strong> Toàn bộ bảng 5 Rủi ro, 4 Xu hướng, 5A, thứ tự Ads, 4 Hướng đi, 4 Nhóm nội dung + KPI và 18 kiểu nhà hàng (bao gồm case <code>@thudiemlongwangpnt</code>, <code>@vinhtongtianlong.aladdin</code>, <code>@lauhap.longwangg</code>).</li>
+          <li><strong>Còn chờ Duy Muối gửi thêm trong nhóm chung:</strong> Bộ Skill AI (viết tiêu đề, xào video tham khảo — lưu ý chỉ tham khảo, chỉnh theo độ sâu nội tại Aladdin <span class="ts-pill">02:00:03</span>) và vài link mẫu lẻ nhắc trong buổi (kênh quán Thần Tài sinh năm 2000 <span class="ts-pill">01:17:16</span>, kênh ông lão cầm xẻng tía tô <span class="ts-pill">01:35:19</span>).</li>
+          <li><strong>Một vài tên riêng nghe trong phòng họp (giữ nguyên âm thanh để team đối chiếu thêm):</strong> kênh nghe như <em>"Mền Chép / Miền Chép"</em> <span class="ts-pill">00:19:04</span>, cụm <em>"Mã Nạp Tiết / sếp Thịnh Thái"</em> <span class="ts-pill">00:59:34</span>, các kênh tiểu phẩm tham chiếu <em>"Anh Bảy Mới", "Mầm Vị Tắm", "Ba Ba Chấm"</em> <span class="ts-pill">01:39:53</span>.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const CONCEPTS = [{"id": "g1", "branch": "giau", "branchLabel": "Giấu mặt", "group": "Đeo máy quay việc đang làm", "name": "POV phục vụ tại bàn", "roles": ["Phục vụ", "Quản lý"], "how": "Máy hành động đeo ngực, góc rộng, chúi xuống mặt bàn. Quay liền một lượt phục vụ trọn một bàn, về cắt lấy 30–60 giây có chuyện. Mặt khách che bằng sticker. Một dòng chữ “Pov: …” nằm trên đầu suốt video, phụ đề lời thoại ở dưới.", "visual": "Hai bàn tay làm việc trên bàn: mở vung nồi hấp cho hơi bốc lên, gắp tôm còn nhảy, xếp rau lên vỉ, bóc tôm cho khách. Khung hình lúc nào cũng đầy món.", "audio": "Tiếng gốc toàn bộ. Lời xin phép lặp lại thành câu cửa miệng (“em xin phép mở nắp giúp nhà mình ạ”), khách trêu, nhân viên đáp lại có duyên. Lời thoại là xương sống của video, nhạc nếu có để rất nhỏ.", "emotion": "Vui vì màn đối đáp, tin vì thấy được phục vụ tận tay và giải thích từng món, thèm, và muốn tới đúng quán để gặp đúng người đó.", "vnNote": "Đây là kiểu của Diễm. Điểm ăn tiền không nằm ở món mà ở tình huống với khách: tôm nhảy khỏi đĩa, quên cho cháo, khách thả thính. Mỗi video một tình huống.", "aladdinTags": ["Long Wang", "WUFU (Xe đẩy)", "BTQM (POV ra món tới bàn)"], "vnSamples": [{"k": "@thudiemlongwangpnt", "t": "lẩu hấp Long Wang, 127,8K follow. “Pov: Kiếp nạn từ phía đồng nghiệp” 14,6 triệu view; 10 video đứng đầu đều trên 5,7 triệu", "u": "https://www.tiktok.com/@thudiemlongwangpnt/video/7576561691035585799"}], "douyinSamples": [{"u": "https://www.douyin.com/video/7596989485243492987", "k": "@嘿，吃饱了嘛", "ku": "https://www.douyin.com/user/MS4wLjABAAAAhXreBo2pmGG7zgp6ddeSRzbuEkiHYQ5rchSJhGLy3jjJzWtJaga5Ct4Yq1hNiVD7", "kfl": "695.1K", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "1.630 tim", "t": "Máy đeo ngực nhìn xuống, thấy một tay nhân viên bưng đĩa món ra bàn khách đang ngồi, đặt xuống giữa bàn đầy món; chữ trắng nhỏ ghi tên từng món (火爆猪肝…) ngay dưới đĩa. Dài 29 giây.", "da_mo": true, "ok": true, "ghi_chu": "Quán ăn món xào, không phải nướng/lẩu."}, {"u": "https://www.douyin.com/video/7644469902568794981", "k": "@回文人家霞姐", "ku": "https://www.douyin.com/user/MS4wLjABAAAAY8WYO8exGzhYoivNvnQKYU9wQnfO_vgdV5vYRCGFYDwNNr20IPgUA0UnM0wCUvne", "kfl": "212", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "583 tim", "t": "Máy đeo ngực, thấy hai tay và chân nhân viên đi trong quán gỗ; bưng xửng bánh bao hấp to rồi đĩa rau ra bàn khách (mặt khách bị làm mờ), phụ đề trắng lời nhân viên nói với khách ở giữa hình. Dài 76 giây.", "da_mo": true, "ok": true, "ghi_chu": "Quán ăn Tây An (phố Hồi), không phải nướng/lẩu."}, {"u": "https://www.douyin.com/video/7714522125457034546", "k": "@呐日迈烧烤", "ku": "https://www.douyin.com/user/MS4wLjABAAAA08OKjLdNXNpMomw-VK5-pscpajHx1pNiWNUAvi4aqys", "kfl": "1622", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "330 tim", "t": "Máy đeo ngực ở quán nướng xiên: tay cầm khay xiên thịt cừu, chảo cá nướng, đĩa bò xào khô lần lượt mang vào từng bàn/phòng khách; chữ vàng to ghi tên món (羊肉串, 铁板鲫鱼, 干煸牛肉丝), mặt khách dán sticker/làm mờ. Dài 66 giây.", "da_mo": true, "ok": true, "ghi_chu": "Kênh của chính quán nướng."}], "asiaSamples": [{"u": "https://www.tiktok.com/@jon07961/video/7600827170914700562", "k": "@jon07961", "nuoc": "Hàn Quốc", "nt": "TikTok", "so": "14,8K tim / 358,3K view", "t": "Máy đeo người góc nhìn thứ nhất của du học sinh làm phục vụ bàn ở quán nướng Hàn (87 giây): mời khách ngồi, hai tay bưng khay món phụ, cầm menu nhận order tại bàn, đặt tô mì lên bàn có bếp nướng, bấm máy POS. Nhãn vàng đầu video '홀 서빙 알바 하루 / Part-time server for a day', phụ đề lời thoại Hàn + Anh giữa hình.", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu, không lộ mặt người quay. Là phục vụ bàn (nhận order, lên món), không thấy cảnh nướng thịt hộ khách ở 6 thời điểm xem; mặt khách có lên hình."}, {"u": "https://www.tiktok.com/@yakiniku_nakata/video/7706850066782637333", "k": "@yakiniku_nakata", "nuoc": "Nhật", "nt": "TikTok", "so": "2.551 tim / 219,9K view", "t": "Góc nhìn thứ nhất của nhân viên đứng trong quầy quán yakiniku (65 giây): khách ngồi đối diện bên kia quầy có bếp nướng (bị cắt mất đầu), hai tay nhân viên thái thịt, xếp hành, bày đĩa rồi đưa món lên quầy cho khách. Phụ đề lời nói tiếng Nhật chữ trắng viền đen/xanh giữa hình ('動画で来てくれてるしお客さんサービスしよ', 'こちらが青唐辛子ですね').", "da_mo": true, "ok": true, "ghi_chu": "Đúng một phần: phục vụ khách ở quầy (thái thịt, lên món), không phải nướng hộ tại bàn; không lộ mặt ai."}]}, {"id": "g2", "branch": "giau", "branchLabel": "Giấu mặt", "group": "Đeo máy quay việc đang làm", "name": "POV đầu bếp cắt thịt", "roles": ["Đầu bếp"], "how": "Máy đeo ngực hoặc kẹp trên đầu, nhìn thẳng xuống thớt, ống góc rộng 0.5x. Đứng yên một chỗ, quay trọn một tảng thịt từ lúc đặt lên thớt tới lúc xếp xong khay. Chữ “POV …” trên đầu.", "visual": "Tảng bò đỏ tươi, lưỡi dao đi một đường dứt khoát, lát thịt đổ ra đều tăm tắp, đặt lên cân, xếp khay thành hàng. Động tác phải trọn việc, không lóng ngóng.", "audio": "Tiếng dao chạm thớt, tiếng mài dao, tiếng gọi món từ ngoài vọng vào. Đầu bếp nói vài câu ngắn lúc đang cắt: phần nào của con bò, vì sao cắt dày hay mỏng.", "emotion": "Đã mắt, phục tay nghề, tin là thịt tươi cắt tại chỗ, thèm.", "vnNote": "Kênh nhỏ 4.756 follow vẫn ra video nửa triệu view: kiểu này không cần kênh lớn, cần tay dao đẹp và thịt đẹp.", "aladdinTags": ["Tian Long", "Khèn Nướng"], "vnSamples": [{"k": "@vinhtongtianlong.aladdin", "t": "lẩu bò tươi Tian Long, 4.756 follow, chủ kênh là tổng bếp trưởng của chuỗi. “Trở lại đường đua thái thịt đây anh em” 532,6K view. Góc nhìn xuống thớt, tay cắt thịt, chữ “POV…” trên đầu", "u": "https://www.tiktok.com/@vinhtongtianlong.aladdin/video/7625638310597152008"}], "douyinSamples": [{"u": "https://www.douyin.com/video/7714609041213430655", "k": "@牛肉仔", "ku": "https://www.douyin.com/user/MS4wLjABAAAAo1LpjNgSM4KNtU9GOlvXQL8Zo1R4fikbtaLeN8free8", "kfl": "4625", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "12,3 vạn tim (khoảng 123.000)", "t": "Cận sát thớt trắng, máy đặt đối diện người cắt: tảng bò tươi đỏ, dao phay bản to thái lát mỏng xếp chồng, không thấy mặt, không chữ trên hình. Quán lẩu bò Triều Sán (周记潮汕雪花牛肉火锅), dài 16 giây.", "da_mo": true, "ok": true, "ghi_chu": "Góc cận nhìn xuống thớt từ phía đối diện, không phải máy đeo ngực của chính người cắt."}, {"u": "https://www.douyin.com/video/7664532935902629172", "k": "@刘鲜生齐市精品牛肉铺", "ku": "https://www.douyin.com/user/MS4wLjABAAAAsf4oe537P5tWWhCrXP7aLfoAHKGrYf3DS0QJW-GWGs8", "kfl": "2509", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "1.342 tim", "t": "Máy đeo ngực góc rộng nhìn xuống thớt gỗ tròn, hai tay đeo găng xanh cầm dao thái thịt bò, có phụ đề lời nói (tên phần thịt 胸口…); cuối video cùng góc đó mang đĩa thịt ra bàn nướng của khách. Dài 97 giây.", "da_mo": true, "ok": true, "ghi_chu": "Tiệm thịt bò kiêm nướng tại chỗ; phần cuối là lên món chứ không còn cắt."}, {"u": "https://www.douyin.com/video/7529084308984696115", "k": "@平原藩记-柯林滨", "ku": "https://www.douyin.com/user/MS4wLjABAAAADg43T7NzYamhhXOGwR40_vSZJW3hNnzEsu4RY6SfPXM", "kfl": "31.8K", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "402 tim", "t": "Máy đeo ngực nhìn thẳng xuống thớt trắng tròn, hai tay trần cầm dao lọc gân, thái lát bò tươi; xung quanh là các tảng bò treo và bàn inox, phụ đề trắng lời người cắt giải thích phần thịt. Dài 5 phút 40.", "da_mo": true, "ok": true, "ghi_chu": "Tiệm/lẩu bò 藩记; kênh có nhiều video cắt bò góc nhìn thứ nhất (thấy thêm 1 video cùng dạng 4 phút 43 trong kết quả tìm)."}], "asiaSamples": [{"u": "https://www.tiktok.com/@yakinikuhorumon_araiya/video/7693848250649971974", "k": "@yakinikuhorumon_araiya", "nuoc": "Nhật", "nt": "TikTok", "so": "10 tim / 2.305 view (ít tương tác nhưng đúng dạng)", "t": "Máy đeo ngực nhìn xuống thớt trong bếp quán Yakiniku Horumon Araiya, Shibuya (46 giây): một tay găng xanh giữ tảng gan/thịt đỏ, tay kia cầm dao dài lọc và thái trên thớt, xếp vào khay inox. Băng chữ trắng nền đen cố định trên đầu '新井屋店員から見える世界' (thế giới nhìn từ mắt nhân viên Araiya).", "da_mo": true, "ok": true, "ghi_chu": "Chuyển từ g1 sang g2: cả 6 thời điểm đều là cắt thịt trên thớt trong bếp, không có cảnh phục vụ khách tại bàn. Đúng kiểu g2 nhất (máy đeo người, không lộ mặt)."}, {"u": "https://www.tiktok.com/@eye_venture_official/video/7522674114469907730", "k": "@eye_venture_official", "nuoc": "Nhật", "nt": "TikTok", "so": "262 tim / 18,8K view", "t": "Máy đeo người ở quán lưỡi bò Asakusa (56 giây): hai tay găng đen dùng kẹp trở lưỡi bò trên vỉ than, phía sau là khách ngồi (mờ); rồi nhìn xuống thớt cắt miếng lưỡi đã nướng xếp vào khay gỗ, cuối có cảnh dao lọc lưỡi bò sống nguyên cái. Không có chữ trên hình.", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu, không lộ mặt người quay. Sửa mô tả cũ: khoảng nửa video là nướng trên vỉ than, không chỉ có cắt."}, {"u": "https://www.tiktok.com/@nikuhack/video/7622242449984965906", "k": "@nikuhack", "nuoc": "Nhật", "nt": "TikTok", "so": "463,2K tim / 12M view", "t": "Máy đặt cố định quay cận ngang thớt đen (61 giây): hai tay găng đen cầm dao lột màng lá gan bò nguyên tảng rồi thái thành dãy miếng đều. Phụ đề tiếng Nhật trắng nhỏ giữa hình kể chuyện nghề.", "da_mo": true, "ok": true, "ghi_chu": "Đúng một phần: máy đặt cố định, không phải máy đeo người; kênh của thợ thịt (xưởng thịt), không phải bếp quán ăn. Không lộ mặt."}]}, {"id": "g3", "branch": "giau", "branchLabel": "Giấu mặt", "group": "Đeo máy quay việc đang làm", "name": "POV check đầu ca, chuẩn bị mở quán", "roles": ["Quản lý", "Phục vụ", "Đầu bếp"], "how": "Đeo máy đi một vòng theo đúng thứ tự việc: nhận ca, kiểm quầy sốt, xem sổ đặt bàn, kiểm từng bàn, thay túi rác, xếp bát đĩa. Mỗi việc cắt 2–3 giây. Thêm chữ đếm giờ còn lại tới lúc mở cửa để có sức ép.", "visual": "Quán trống gọn dần lên: bàn xếp thẳng hàng, khay thịt đầy, mặt bếp sáng bóng. Có cảnh trước và sau của cùng một góc.", "audio": "Tiếng gốc: bát đĩa lách cách, lời giao ca, đồng nghiệp trêu nhau. Có thể lồng giọng kể theo lối một câu một cảnh.", "emotion": "Tin vì thấy quán sạch và có quy trình, tò mò hậu trường, quý người làm.", "vnNote": "Bản của Diễm quay đúng góc nhìn người làm và có chuyện giữa đồng nghiệp chen vào việc. Bản quay từ ngoài, chỉ liệt kê việc chuẩn bị thì chưa thấy lên.", "aladdinTags": ["Long Wang", "WUFU", "Các cơ sở"], "vnSamples": [{"k": "@thudiemlongwangpnt", "t": "“Pov: Diễm trước ca đón khách” 1,8 triệu view. Trong video: kiểm quầy sốt, xem sổ đặt bàn, kiểm từng bàn, cùng đồng nghiệp thay túi rác (“cứ ca mới là thay túi mới”), xếp bát", "u": "https://www.tiktok.com/@thudiemlongwangpnt/video/7582502157799181589"}, {"k": "@ushidou.japanese", "t": "buffet nướng Nhật. “Trước giờ đón khách, Ushidou cần chuẩn bị những gì?” 1.394 view. Người khác cầm máy quay nhân viên xếp bàn, không phải góc nhìn người làm", "u": "https://www.tiktok.com/@ushidou.japanese/video/7711724618058550549"}], "douyinSamples": [{"u": "https://www.douyin.com/video/7666810737713064101", "k": "@土碗火锅（天骄店）", "ku": "https://www.douyin.com/user/MS4wLjABAAAA5fZfzNo9yDibqFcvpOlXkNK2oefiYfXeSRePeM8YEW4", "kfl": "677", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "55 tim", "t": "Máy đeo ngực của chủ quán lẩu: mở túi rau kiểm độ tươi (chữ 检查菜新鲜程度), xách đồ đi qua cửa quán (chữ 午休回去休息下), rồi bưng nồi lẩu uyên ương lên bàn (chữ 上鸳鸯锅底); chữ trắng-vàng to giữa hình. Dài 41 giây.", "da_mo": true, "ok": true, "ghi_chu": "Chỉ đúng một phần: là cả một ngày của quán, phần đầu là kiểm hàng/chuẩn bị, phần sau đã vào ca bán."}, {"u": "https://www.douyin.com/video/7625487689596987386", "k": "@牛师傅地摊牛排锅鱼火锅官方号", "ku": "https://www.douyin.com/user/MS4wLjABAAAABinQxdZDBy7M-z_ovjAyWgiY5mMhVubz7Sk2xXodv5v2BFC3louSYQPMDmNdBiTz", "kfl": "", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "20 tim", "t": "Máy đeo ngực lúc mở cửa quán lẩu: nhìn qua cửa kính ra đường, tay đổ viên/đồ nhúng vào các khay inox ở quầy, rồi tay đeo găng trắng múc và bày các bát gia vị ở quầy nước chấm đỏ; không chữ trên hình. Dài 1 phút 56.", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu nhưng ít tim."}, {"u": "https://www.douyin.com/video/7715742522598238438", "k": "@小于主理人～胖胖在吉林", "ku": "https://www.douyin.com/user/MS4wLjABAAAAN7pWyWWOB1-Sttjxqc3EIW2hjvfzIOevotQ7Ob4eOPaBOOzbVTjbvRVsdRSNotTv", "kfl": "2226", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "13 tim", "t": "Máy đeo ngực của quản lý quán nướng Hàn (喜三胖韩国烤肉) trước giờ mở ăn: tay đeo găng đen bưng bát chè viên ra quầy, kiểm khay giò heo ở quầy đồ chín, xếp kẹp và kéo vào ống; chữ trắng nhỏ ghi từng việc (小丸子, 甜辣猪蹄, 夹子剪子备好了). Dài 92 giây.", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu nhất của g3 nhưng rất ít tim."}], "asiaSamples": [{"u": "https://www.tiktok.com/@yakiniku_ohashi/video/7576611580348075271", "k": "@yakiniku_ohashi", "nuoc": "Nhật", "nt": "TikTok", "so": "105 tim (không xem được số view)", "t": "Máy cầm tay góc nhìn người làm thêm ở quán Yakiniku Ohashi, Hiroshima (54 giây), mỗi việc một mốc giờ chữ trắng trên đầu: '15:50 出勤' (bước lên cầu thang), '16:00 掃き掃除' (quét sàn), '16:20 ストック補充' (châm chai nước chấm), '16:30 卓セット' (xếp đũa), '16:45 タレ作り', '16:55 看板出す' (treo biển 営業中). Tiêu đề đầu video '焼肉屋アルバイトのオープン準備Vlog'.", "da_mo": true, "ok": true, "ghi_chu": "Video mới thêm, đúng kiểu: chuẩn bị mở quán theo mốc giờ, chỉ thấy tay, không lộ mặt. Bài có nhãn 'Paid partnership'; ít tim. Mở qua trang tìm kiếm nên chỉ đọc được số tim."}, {"u": "https://www.tiktok.com/@8929_sugiura/video/7708426643034967317", "k": "@8929_sugiura", "nuoc": "Nhật", "nt": "TikTok", "so": "2 tim (không xem được số view; gần như không có tương tác)", "t": "Góc nhìn thứ nhất của nhân viên sảnh quán Yakiniku Sugiura, Ibaraki, trước giờ mở (72 giây): quét sàn, ra cửa lật biển OPEN, tủ ủ khăn, lau menu, pha nước chấm nhà làm, xếp chồng đĩa và chanh. Logo quán cố định trên đầu, chữ trắng chú thích từng việc ('まずは掃除', '入り口のOPENの準備してきます!').", "da_mo": true, "ok": true, "ghi_chu": "Video mới thêm, đúng kiểu (routine trước giờ mở, chỉ thấy tay, không lộ mặt) nhưng chỉ có 2 tim."}, {"u": "https://www.tiktok.com/@premiumkarubi/video/7507434905899420935", "k": "@premiumkarubi", "nuoc": "Nhật", "nt": "TikTok", "so": "55 tim (không xem được số view)", "t": "Chuỗi Premium Karubi đăng routine trước giờ mở của nhân viên bếp (28 giây): người khác cầm máy quay một nhân viên đội mũ lưỡi trai, đeo găng xanh, từ sau lưng rồi cận tay thái thịt, cắt chanh, lắp máy xay trong bếp inox. Chữ đầu video 'プレカルスタッフ 開店前ルーティン'.", "da_mo": true, "ok": true, "ghi_chu": "Video mới thêm, đúng một phần: quay ngôi thứ ba chứ không phải góc nhìn thứ nhất; phần lớn là sau lưng và cận tay, khung cuối thấy nhân viên từ xa (mũ che gần hết mặt). Ít tim."}]}, {"id": "g4", "branch": "giau", "branchLabel": "Giấu mặt", "group": "Đeo máy quay việc đang làm", "name": "POV một ngày đi làm ở quán", "roles": ["Phục vụ"], "how": "Đeo máy cả ca, cắt theo mốc: vào ca, giờ đông, sự cố, tan ca. Chữ mở đầu kiểu “POV: lần đầu đi làm thêm”, đánh số ngày để thành loạt. Mặt khách làm mờ.", "visual": "Tay bê khay len giữa các bàn, quán đông, bếp lửa, bữa cơm ca. Chỉ thấy tay người quay.", "audio": "Tiếng quán thật, tiếng khách gọi, lời tự nói với mình lúc làm. Nhạc đang nổi của dòng POV, để nhỏ.", "emotion": "Đồng cảm vì ai cũng từng đi làm thêm, tò mò, thương người làm.", "vnNote": "Hợp với nhân viên tự làm kênh riêng. Video nổ là video có sự cố hoặc tình huống với khách, không phải video kể đủ cả ca.", "aladdinTags": ["WUFU", "BTQM"], "vnSamples": [{"k": "@chuyenophonuong", "t": "quán nướng, mới 202 follow. Hai video ghim 434,2K và 421,4K view; video thường của kênh chỉ quanh 1,7K view. Video 434K là một tình huống chỉ đường cho khách", "u": "https://www.tiktok.com/@chuyenophonuong/video/7684216234489040149"}, {"k": "@dilamthempov", "t": "làm thêm ở quán bún ngan, 85K follow. “pov: lần đầu đi làm thêm” 14,6 triệu view: làm đổ nước ra sàn rồi ngã", "u": "https://www.tiktok.com/@dilamthempov/video/7565882519661350162"}], "douyinSamples": [{"u": "https://www.douyin.com/video/7662305805648564314", "k": "@小婳又馋了", "ku": "https://www.douyin.com/user/MS4wLjABAAAAGDiHGbWcn5_SX3xzGB4jpnN4eNz_0RUzq5XysT8xK5F_SkyQBXPA1e2duq5zc1Ul", "kfl": "91.5K", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "2.544 tim", "t": "Máy đeo ngực của nhân viên quán thịt nướng (肉仓烧肉): hai tay đeo găng đen bưng khay thịt + salad đi qua các bàn, đặt đĩa thịt lên bàn khách và nói 'để em lên món'; phụ đề trắng, có chèn vài giây hình hoạt hình giữa video. Dài 4 phút 11.", "da_mo": true, "ok": true, "ghi_chu": "Thuộc hợp tập 'góc nhìn thứ nhất đi làm' nhiều tập của kênh này."}, {"u": "https://www.douyin.com/video/7475224027494190375", "k": "@漂亮四季豆", "ku": "https://www.douyin.com/user/MS4wLjABAAAAM4-9bZRhT3gB9tranZEUNprr8VmBk3MQK8toMEyvjmIv6V0HHUXipsmlRv-mNx2R", "kfl": "424", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "2.038 tim", "t": "Video ngang, máy đeo ngực của nhân viên sảnh quán lẩu: tay dọn bàn lẩu đầy bát đĩa bẩn, lau bàn ghế gỗ, quét dưới gầm, cuối ca đứng ở quầy thu ngân bấm máy; không chữ trên hình. Dài 3 phút 26.", "da_mo": true, "ok": true, "ghi_chu": ""}, {"u": "https://www.douyin.com/video/7714968330071319722", "k": "@火炉煖煖·自助烤肉大排档（沂南君悦店）", "ku": "https://www.douyin.com/user/MS4wLjABAAAADsl0uwnwlizPcyQQgP00XGXj6_BcnNrox7WId7i-tVQfc2TC66LRr0zRftiyxAsO", "kfl": "2517", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "691 tim", "t": "Máy đeo ngực của bà chủ 00后 quán nướng tự chọn: thấy tay và chân đi trong bếp, bày khay cá chiên, khay bánh trứng, ra món cho quầy buffet; phụ đề trắng nhỏ lời kể. Dài 2 phút 16.", "da_mo": true, "ok": true, "ghi_chu": "Kênh chính quán, có thêm video cùng dạng (1 video 'một ngày làm phục vụ' 2 phút 15 thấy trong kết quả tìm). Chủ yếu ra món/bày quầy trong bếp, ít cảnh với khách."}], "asiaSamples": [{"u": "https://www.tiktok.com/@_gurubai_/video/7689276383180131585", "k": "@_gurubai_", "nuoc": "Nhật", "nt": "TikTok", "so": "1.250 tim / 84,1K view", "t": "Máy đeo người góc rộng méo kiểu mắt cá theo ca làm thêm ở quán nướng (110 giây): tay cầm tô inox trong bếp, đồng nghiệp đứng quầy, khách bước vào lúc mở cửa, rồi đứng cạnh bàn có ống hút khói đưa menu cho khách nữ (mặt khách bị làm mờ). Phụ đề tiếng Nhật trắng nhỏ kể việc đang làm ('オープンと同時にお客さんきた').", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu, không lộ mặt người quay. Kênh của trang tuyển người làm thêm (グルメバイトちゃん) quay tại quán, mô tả bài đăng là quảng cáo tuyển dụng."}, {"u": "https://www.tiktok.com/@yakiniku_sint/video/7626316790112537863", "k": "@yakiniku_sint", "nuoc": "Nhật", "nt": "TikTok", "so": "33 tim (không xem được số view)", "t": "Máy cầm tay góc nhìn người làm thêm ở quán Yakiniku Shinto, Ogaki (73 giây): '出勤' ở cửa quán, set bàn có bếp nướng, rót nước ngọt ra ly, rửa ly, bấm máy cầm tay nhận order ('注文を聞きます'), dọn đĩa. Chữ trắng nhỏ chú thích từng việc; người lọt vào hình bị che bằng hình dán trái tim.", "da_mo": true, "ok": true, "ghi_chu": "Video mới thêm, đúng kiểu '1 day vlog' của người làm thêm quán nướng, không lộ mặt (mặt bị che sticker). Nhạc nền K-pop, không phải tiếng gốc; ít tim."}, {"u": "https://www.tiktok.com/@yakiniku_nakata/video/7698320710871158036", "k": "@yakiniku_nakata", "nuoc": "Nhật", "nt": "TikTok", "so": "28,9K tim / 1,9M view", "t": "Góc nhìn thứ nhất trong bếp quán yakiniku (46 giây): hai tay (một tay găng đen) thái hành, xếp khay thịt, xúc cơm, mở tủ lạnh lấy đồ, rồi bày phần cơm và đĩa thịt lên quầy cho bạn làm thêm áo đen (bị cắt mất đầu). Phụ đề lời nói trắng viền đen/xanh giữa hình ('いいよいいよ', '炊きたてごはんだよ').", "da_mo": true, "ok": true, "ghi_chu": "Lấy từ mục bị loại ở mh_C (vì không lộ mặt). Đúng một phần: góc nhìn thứ nhất của người trong quán (quản lý nấu cơm nhân viên cho bạn làm thêm), chỉ là một việc trong ca chứ không phải trọn một ngày làm."}]}, {"id": "g5", "branch": "giau", "branchLabel": "Giấu mặt", "group": "Quay món và nguyên liệu", "name": "Cận món đang nướng, đang sôi, bật tiếng", "roles": ["Chủ quán", "Phục vụ", "Đầu bếp", "Quản lý"], "how": "Điện thoại trên chân máy, sát mặt vỉ hoặc miệng nồi, ngang tầm món. Không lời, 10–20 giây. Một dòng chữ “bật tiếng lên”.", "visual": "Thịt co lại trên than, mỡ nhỏ xuống cho lửa bùng, nước lẩu sôi, tay rưới sốt, khói và hơi nóng. Mỗi khung một món, màu thật, không filter.", "audio": "Chỉ tiếng gốc: xèo xèo, than lách tách, nước sôi. Không nhạc, hoặc nhạc thật nhỏ.", "emotion": "Thèm ngay lập tức.", "vnNote": "Các quán tự làm kiểu này tao tìm được đều view thấp. Dùng làm cảnh chèn cho kiểu khác thì mạnh, làm trụ kênh thì yếu vì không có người và không có chuyện.", "aladdinTags": ["GMaster", "Khèn Nướng", "WUFU"], "vnSamples": [{"k": "@gogizip_bbq", "t": "BBQ Hàn, 671 follow. “ASMR thịt nướng than hoa, bật tiếng lên, không lời” 228 view. Nối 5 món, mỗi món có chữ tên món", "u": "https://www.tiktok.com/@gogizip_bbq/video/7707987578330303745"}], "douyinSamples": [{"u": "https://www.douyin.com/video/7714619831282589760", "k": "@火龍烧烤王", "ku": "https://www.douyin.com/user/MS4wLjABAAAARguCui_GjAcz0-IWB90Qp20jd7RXDxEtiNeay1J1aSY", "kfl": "11.9K", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "699 tim", "t": "Cận sát bếp than: cả dàn xiên thịt đỏ au xếp hình quạt đang bốc khói, tay đeo găng len xám rắc ớt, rắc thì là rồi rắc hành lá lên xiên; không mặt, không chữ trên hình. Dài 14 giây.", "da_mo": true, "ok": true, "ghi_chu": "Kênh chứng nhận của quán nướng hải sản 火龙. Chỉ xem được hình, không nghe được tiếng nên chưa xác nhận có nhạc đè hay không."}, {"u": "https://www.douyin.com/video/7707936483390295338", "k": "@春序-臻品炭火烤肉", "ku": "https://www.douyin.com/user/MS4wLjABAAAAc5FxIDREBei2h7f9lO3Av1voJEDX6xrWUNn-5UFhPP5gtb_SIV7oCZgn08BfPfhA", "kfl": "48", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "66 tim", "t": "Cận sát vỉ nướng than: kẹp gắp bò sa tế, lưỡi bò cắt dày chấm khay bột ớt, lạp xưởng mực đen trên vỉ; mỗi cảnh có một dòng chữ trắng trên đầu ghi tên món + một ý (沙茶牛肉｜当天现腌…). Tiêu đề ghi 'cả video không nói, chỉ có tiếng than xèo xèo'. Dài 86 giây.", "da_mo": true, "ok": true, "ghi_chu": "Việc không lời là theo tiêu đề của quán, mình không nghe được tiếng."}, {"u": "https://www.douyin.com/video/7715629765180788729", "k": "@滋滋烤肉吾悦店官方号", "ku": "https://www.douyin.com/user/MS4wLjABAAAAWaninsTr-pTfIzFfWF_rmuCKhbhxOpsL1CNckrnNVg0jd1PUFZkvLuhiuZyOjcUk", "kfl": "207", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "74 tim", "t": "Cận bàn nướng: các đĩa thịt sống bày kín bàn, máy lia nhanh qua đĩa bò, rồi kẹp lật thịt trên vỉ than; góc trên có chữ thư pháp tên quán 滋滋烤肉. Dài 22 giây.", "da_mo": true, "ok": true, "ghi_chu": "Chỉ đúng một phần: nửa đầu là bày món chưa nướng, có lia máy chuyển cảnh; không nghe được tiếng."}], "asiaSamples": [{"u": "https://www.tiktok.com/@usergl4nesoebj/video/7616745371477331208", "k": "@usergl4nesoebj", "nuoc": "Thái Lan", "nt": "TikTok", "so": "99,4K tim / 1,7M view", "t": "Cận từ trên xuống chảo mookata đầy thịt, bắp, tôm, rau đang nướng và sôi (20 giây); kẹp trở thịt, một tay cầm chén nước chấm đỏ rồi chén nước chấm xanh đưa sát máy, đũa nhúng miếng thịt. Không có chữ trên hình.", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu, chỉ thấy tay. Trang video trả lỗi 403, mở được qua trang tìm kiếm; số view giữ theo người soạn, chỉ kiểm lại được số tim."}, {"u": "https://www.tiktok.com/@nikuterrorist/video/6949370329139514626", "k": "@nikuterrorist", "nuoc": "Nhật", "nt": "TikTok", "so": "141K tim / 3,7M view", "t": "Cận vỉ nướng yakiniku (19 giây): kẹp gắp miếng gan đỏ đặt lên vỉ, khói bốc, lửa bùng cam khi trở miếng, miếng gan chín dần. Không có chữ trên hình; mô tả 'レバーしっかり焼いてみた' gắn thẻ #asmr.", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu, chỉ thấy kẹp. Kênh của người chuyên ăn thịt nướng, không phải kênh quán. Mở qua trang tìm kiếm; số view giữ theo người soạn."}, {"u": "https://www.tiktok.com/@yakiniku_houbi/video/7685023216024227092", "k": "@yakiniku_houbi", "nuoc": "Nhật", "nt": "TikTok", "so": "38 tim (không xem được số view)", "t": "Kênh quán Yakiniku Houbi (34 giây): toàn cận vỉ gang, lần lượt từng loại thịt (thịt khía, thịt ướp, lưỡi cắt dày) đang nướng bốc khói, có kẹp trở; khung cuối là mặt tiền quán với dòng chữ chỉ đường. Mô tả '網の上で焼くお肉の音' (tiếng thịt nướng trên vỉ).", "da_mo": true, "ok": true, "ghi_chu": "Video mới thêm thay @hey.mookrata, đúng kiểu và là kênh quán; ít tim, bài có nhãn 'Promotional content'."}]}, {"id": "g6", "branch": "giau", "branchLabel": "Giấu mặt", "group": "Quay món và nguyên liệu", "name": "Nhập hàng, xẻ thịt, nguyên liệu sáng sớm", "roles": ["Chủ quán", "Đầu bếp"], "how": "Cầm tay hoặc đeo máy, quay đúng lúc hàng về: bốc xuống, cân, mở thùng, xẻ. Chữ ghi giờ và số ký.", "visual": "Khay bò đỏ, cá tôm còn sống, con số trên cân, tờ hóa đơn nhập.", "audio": "Tiếng chợ, tiếng xe hàng, giọng chủ đọc số ký và giá nhập.", "emotion": "Tin là hàng tươi và nhập mỗi ngày, nể sự chăm.", "vnNote": "Nói “tươi” thì hình phải cắt ngay sang bằng chứng. Kiểu này là kho bằng chứng để chèn vào mọi video khác.", "aladdinTags": ["Tian Long", "BTQM", "WUFU"], "vnSamples": [{"k": "@20tuxuongbmt", "t": "Wangzhe - Lẩu bò Triều Châu, Buôn Ma Thuột. “Quy trình nhập bò mỗi ngày tại Wangzhe” 1.508 view. Quay từ ngoài: kiểm thịt lúc nhận, trả miếng không đạt, treo móc, thái; cuối video nhân viên lộ mặt", "u": "https://www.tiktok.com/@20tuxuongbmt/video/7699712214059486465"}], "douyinSamples": [{"u": "https://www.douyin.com/video/7714924996467985664", "k": "@川哥讲烧鸟（千川料理）", "ku": "https://www.douyin.com/user/MS4wLjABAAAAl89XTXtj5w-S6vnqPTytBkLFV_hD6xZSEAUk7Gsucqs", "kfl": "10.6K", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "214 tim", "t": "Góc nhìn từ trên xuống bàn inox trong bếp quán nướng xiên kiểu Nhật: tay đeo găng đen lọc gà, khay da/thịt gà cắt miếng xếp hàng, cắt bắp và thơm, xiên đậu que thành từng bè; không mặt, không chữ. Dài 39 giây.", "da_mo": true, "ok": true, "ghi_chu": "Là khâu sơ chế + xiên que đầu ngày, không có cảnh hàng về/cân."}, {"u": "https://www.douyin.com/video/7638547136795189962", "k": "@吴小劲火锅", "ku": "https://www.douyin.com/user/MS4wLjABAAAAfqUISzBof7WKDTOhUEVT1LEyC44Zb4llUYXJ6oDp11YkxQj_EwAlEFWWTkzE0o4C", "kfl": "40.5K", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "61 tim", "t": "Máy đeo ngực đi theo bếp trưởng lúc trời còn tối: bãi xe đêm, vào lò mổ bò ở quê hơi nước bốc mù, rồi về bếp quán tay đeo găng cân/bày hàu và rau trên cân điện tử; phụ đề trắng nhỏ. Dài 2 phút 55.", "da_mo": true, "ok": true, "ghi_chu": "Người quay không lộ mặt nhưng bếp trưởng đi cùng có lộ mặt ở đầu video."}, {"u": "https://www.douyin.com/video/7366144267523247372", "k": "@机电厂老火锅", "ku": "https://www.douyin.com/user/MS4wLjABAAAALHeEt_1SJ6MfZEkLhs_wkUtjiFhCdZ6jPUREPi5rZbSKlxC0HOwF-6kztS7wT8c0", "kfl": "520", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "17 tim", "t": "Cầm máy quay ở chợ đầu mối lúc rạng sáng: đống sách bò/lòng tươi trên bàn inox, người bán cầm dao xẻ tảng thịt, sạp ruột/lòng trong khay xanh; chỉ thấy tay và thân người, phụ đề vàng lời mặc cả. Dài 4 phút 57.", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu nhập hàng rạng sáng cho quán lẩu, không lộ mặt, nhưng ít tim và đăng 2 năm trước."}], "asiaSamples": [{"u": "https://www.tiktok.com/@sumibiyakiniku3chome/video/7598454710110129416", "k": "@sumibiyakiniku3chome", "nuoc": "Nhật", "nt": "TikTok", "so": "97 tim (không xem được số view)", "t": "Quán Sumibi Yakiniku 3-chome (63 giây): cận hai tay găng đen xẻ tảng thịt vai bò lớn trên thớt trắng, tách từng thớ bằng dao. Chữ 'クラシタ解体' (xẻ tảng kurashita) đầu video, phụ đề trắng nhỏ ('簡単そうに見えて実は結構難しいんです'). Mô tả: '今日は34.9kgのお肉が入りました' (hôm nay 34,9 kg thịt về).", "da_mo": true, "ok": true, "ghi_chu": "Video mới thêm, đúng kiểu nhất của nhóm (hàng về + xẻ tảng lớn tại quán, không lộ mặt); ít tim. Nhạc nền, không phải tiếng gốc."}, {"u": "https://www.tiktok.com/@nikuhack/video/7691233995736255751", "k": "@nikuhack", "nuoc": "Nhật", "nt": "TikTok", "so": "114,4K tim / 2,4M view", "t": "Máy đặt cố định quay cận thớt đen (62 giây): tay găng đen lọc mỡ, gân tảng đùi trong bò lớn rồi thái lát; phụ đề tiếng Nhật trắng nhỏ là lời kể về chuyện nhập hàng ('仕入れは…'). Mô tả: '内モモ肉を磨きながら仕入れについて語る動画'.", "da_mo": true, "ok": true, "ghi_chu": "Lấy từ dự phòng, lần này xem được khung hình. Đúng một phần: xẻ tảng lớn + nói chuyện nhập hàng, không lộ mặt; nhưng là kênh thợ thịt, không phải quán ăn, và không có cảnh hàng về hay cân. Số view giữ theo người soạn."}, {"u": "https://www.tiktok.com/@kluymai1986/video/7655938483499945223", "k": "@kluymai1986", "nuoc": "Thái Lan", "nt": "TikTok", "so": "48,8K tim / 2,4M view", "t": "Sạp thịt heo ở chợ (43 giây): máy cầm tay quay người bán áo thun xám dùng dao phay thái tảng ba chỉ lớn trên thớt gỗ thành lát, cuối video cầm lát thịt giơ lên; phía sau là cân và các sạp khác. Không có chữ trên hình; mô tả 'หั่นหมูกะทะ 30 โล' (thái 30 kg thịt cho mookata).", "da_mo": true, "ok": true, "ghi_chu": "Đúng một phần: là sạp thịt ở chợ cung cấp cho quán mookata, không phải trong quán; mặt người bán có lọt vào hình ở vài khung (người quay thì không). Số view giữ theo người soạn."}]}, {"id": "g7", "branch": "giau", "branchLabel": "Giấu mặt", "group": "Quay quán", "name": "Quán kín bàn, giờ cao điểm", "roles": ["Chủ quán", "Quản lý"], "how": "Đặt máy cố định ở góc cao, hoặc lia một vòng khoảng 7 giây, hoặc tua nhanh từ lúc quán trống tới lúc kín bàn. Một dòng chữ là đủ.", "visual": "Bàn nào cũng có khói, khách đứng chờ, nhân viên chạy món.", "audio": "Tiếng ồn thật của quán đông, tiếng cười nói.", "emotion": "Tin vì đông, sợ lỡ.", "vnNote": "Chưa tìm được quán lẩu, nướng nào ở Việt Nam làm kiểu này thành loạt. Thường thấy ở dạng cảnh chèn.", "aladdinTags": ["BTQM", "Long Wang", "WUFU"], "vnSamples": [], "douyinSamples": [{"u": "https://www.douyin.com/video/7513512237273763108", "k": "@亚洲", "ku": "https://www.douyin.com/user/MS4wLjABAAAAcCzs4AV4ZX2oejMFMSZ-OwcrP2V7Iw_LyyDSgSFF1O8", "kfl": "6084", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "217 tim", "t": "Video ngang quay từ ngoài đường: khách ngồi ghế nhựa chờ kín vỉa hè trước quán lẩu, chữ trắng-đỏ '火锅店排队已经超60多桌了' (xếp hàng đã quá 60 bàn), rồi toàn cảnh mặt tiền quán sáng đèn với hàng người chờ trên bậc thềm. Dài 30 giây.", "da_mo": true, "ok": true, "ghi_chu": "Tên kênh là tên cá nhân, chưa chắc là tài khoản chính thức của quán."}, {"u": "https://www.douyin.com/video/7715757697190373283", "k": "@钟友钳蒜蓉卤虾", "ku": "https://www.douyin.com/user/MS4wLjABAAAA-kZvnG_96htRzgVxs6nnM573koRf-WzYCNkBbk_Z9fE", "kfl": "3868", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "122 tim", "t": "Cầm máy lia dọc dãy bàn vỉa hè lúc chập tối: bàn nào cũng có khách, ghế nhựa đỏ, đèn bàn vàng, nhân viên đang lên món; không chữ trên hình. Tiêu đề: 5 rưỡi đã kín bàn, đang xếp hàng. Dài 27 giây.", "da_mo": true, "ok": true, "ghi_chu": "Kênh của chính quán (lẩu bò cắt tươi + tôm), quán vỉa hè."}, {"u": "https://www.douyin.com/video/7677874299453102690", "k": "@李，木，子", "ku": "https://www.douyin.com/user/MS4wLjABAAAA5NiO9I_nhsegW5f28qeEcu9uvxVrT2f2C6E053OUBx0", "kfl": "1450", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "49 tim", "t": "Video ngang, lia máy trong sảnh quán lẩu giờ cơm: bàn nào cũng kín khách, đèn lồng đỏ, nhân viên áo đỏ đi lại, quầy bếp mở phía sau; không chữ trên hình. Dài 11 giây.", "da_mo": true, "ok": true, "ghi_chu": "Tên kênh là tên cá nhân; tiêu đề viết như người của quán nhưng chưa xác nhận."}], "asiaSamples": [{"u": "https://www.tiktok.com/@choojairayong/video/7660713589111639304", "k": "@choojairayong", "nuoc": "Thái Lan", "nt": "TikTok", "so": "15,1K tim / 145,4K view", "t": "Kênh quán mookata Chujai (Rayong), 55 giây: máy cầm tay lia sân ngoài trời lúc chập tối, dãy bàn dưới dây đèn và trong nhà mái tôn đều kín khách đang nướng, cuối video lia lên biển hiệu quán; không có chữ đè trên hình. Giây đầu có một cậu trai tự quay mặt mình trước miếu thờ ở sân.", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu quán kín bàn. Lưu ý: giây mở đầu có 1 người lộ mặt (selfie), phần còn lại chỉ là cảnh quán đông; máy cầm tay lia chứ không đặt cố định."}, {"u": "https://www.tiktok.com/@tokot40/video/7663455726479756562", "k": "@tokot40", "nuoc": "Thái Lan", "nt": "TikTok", "so": "2,2K tim / 84,9K view", "t": "Chủ chuỗi nhượng quyền mookata Rim Khlong (chi nhánh Ban Phai) đứng giữa sân QUAY MẶT VỀ MÁY nói và chỉ tay ra sau, phía sau là quán mái lá kín bàn (ít nhất tới giữa video); cuối video máy đi vào lia các dãy bàn gỗ đầy khách dưới dây đèn. Không có chữ đè trên hình; mô tả ghi 'kín bàn lúc 17:55'.", "da_mo": true, "ok": true, "ghi_chu": "Chỉ đúng một phần: cảnh quán kín bàn là thật, nhưng khoảng nửa đầu là chủ quán lộ mặt dẫn (không phải quay lưng như mô tả cũ) nên không thuần 'giấu mặt'. Nếu cần mẫu giấu mặt tuyệt đối thì chỉ dùng đoạn cuối."}, {"u": "https://www.tiktok.com/@.grillbeer/video/7658938000709045522", "k": "@.grillbeer (เทพนคร Grill&Beer)", "nuoc": "Thái Lan", "nt": "TikTok", "so": "76 tim (không xem được số view)", "t": "Quán mookata Thepnakorn Grill&Beer tự đăng, 22 giây: máy lia sân sỏi ngoài trời buổi tối, các bàn dưới mái bạt kín khách đang nướng, rồi cận một bàn khách, cuối là biển hiệu quán; chữ Thái đỏ viền trắng đè giữa hình (đại ý 'phải chờ bàn lâu… nhưng khách vẫn quay lại', 'Thepnakorn xin chào'). Không có người dẫn.", "da_mo": true, "ok": true, "ghi_chu": "VIDEO THAY THẾ. Video cũ @user19616122623116/7616720650647981333 (朴大帅, Hàn Quốc) bị loại: cả 4 khung đã xem đều là chủ quán lộ mặt đứng ở quầy thu ngân nói chuyện có phụ đề tiếng Trung, không có cảnh quán đông / khách xếp hàng nên không phải kiểu giấu mặt g7. Video thay đúng kiểu nhưng tương tác thấp (76 tim)."}]}, {"id": "g8", "branch": "giau", "branchLabel": "Giấu mặt", "group": "Quay quán", "name": "Chữ và cảnh món: giá, combo, phép tính", "roles": ["Chủ quán", "Quản lý"], "how": "Cảnh món quay sẵn cộng chữ to. Mở bằng một câu hỏi về tiền (“cầm 500k có đủ không”), cuối video hiện bill để trả lời.", "visual": "Bàn đầy món nhìn từ trên xuống, tờ bill, chữ giá to.", "audio": "Lồng tiếng hoặc tiếng gốc bàn ăn, thêm nhạc.", "emotion": "Thấy đáng tiền, dễ quyết.", "vnNote": "Đọc giá combo ngay câu đầu là lỗi hay gặp. Phải có câu hỏi khiến người ta muốn biết đáp án rồi mới đưa giá.", "aladdinTags": ["WUFU", "Long Wang", "BTQM"], "vnSamples": [{"k": "@20tuxuongbmt", "t": "“Đi ăn lẩu bò tươi cầm 500k có đủ không” 1.680 view. Cảnh món, phụ đề, tên combo; cuối video là người đứng giữa quán, không thấy bill", "u": "https://www.tiktok.com/@20tuxuongbmt/video/7709004780881841416"}, {"k": "@ushidou.japanese", "t": "“Cầm 450k đi ăn buffet nướng Nhật như thế nào?” 4.649 view. Mới thấy tiêu đề và số view trên kênh, chưa mở xem video", "u": "https://www.tiktok.com/@ushidou.japanese/video/7695391368809598226"}], "douyinSamples": [{"u": "https://www.douyin.com/video/7670388679780919163", "k": "@云城山语火锅店官方号", "ku": "https://www.douyin.com/user/MS4wLjABAAAA7WmmOimnlbsz6RfEXxYMkhZ3EEkT_GeFHFuAsA3lksU", "kfl": "928", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "222 tim", "t": "Mở bằng cảnh chợ đêm + chữ vàng to '去夜市吃顿火锅 你们说得花多少钱' (ra chợ đêm ăn lẩu tốn bao nhiêu), sang cảnh trong quán với chữ '几百万' và phụ đề, cuối là cô nhân viên ngồi bàn lẩu cầm điện thoại, phụ đề 'có phiếu 68 đổi 100'. Dài 36 giây.", "da_mo": true, "ok": true, "ghi_chu": "Chỉ đúng một phần: đúng là quán tự đăng, chữ + cảnh nói về giá, nhưng đoạn cuối có người lộ mặt nói."}, {"u": "https://www.douyin.com/video/7709059291534576634", "k": "@蚌埠市蚌山区子奕餐饮店（个体工商户）", "ku": "https://www.douyin.com/user/MS4wLjABAAAAZXnxVMFEHfOi8W5REq1PvQYhAtywnHLbdavIBbo-CpSoy6yGUmfShm9hrd0OAkWZ", "kfl": "", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "51 tim", "t": "Suốt video có chữ cam to trên đầu '锅底1元' (nước lẩu 1 tệ) và dòng dưới '菜品3元6元9元'; hình là nhân viên đặt nồi lẩu lên bàn, cảnh quán đông khách, rồi bày nồi lên bàn ngoài trời. Dài 15 giây.", "da_mo": true, "ok": true, "ghi_chu": "Chỉ đúng một phần: chữ giá + cảnh quán do quán đăng, nhưng nhân viên lên món có lộ mặt, không lồng tiếng tính tiền."}, {"u": "https://www.douyin.com/video/7713628802766090419", "k": "@牛魔王烤肉—超哥（华茂店）", "ku": "https://www.douyin.com/user/MS4wLjABAAAAvSdA1mLBei3XEA08DFnhiNxkcdzY3ZgQbS3q4ZHDVX_DUoXIF1nZYXY-IzVuJtVR", "kfl": "2463", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "39 tim", "t": "Cảnh trong quán nướng, rồi cận khay thịt (chữ '秘制雪花松板肉'), rồi toàn cảnh mâm thịt + bánh bao + salad nhìn từ trên xuống (chữ vàng '牛魔王各种特色'); tiêu đề là 'suất mới đã lên, mua ở góc trái'. Dài 39 giây.", "da_mo": true, "ok": true, "ghi_chu": "Chỉ đúng một phần: quán tự đăng giới thiệu suất mới bằng chữ + cảnh món, không lộ mặt, nhưng ở 3 thời điểm xem chưa thấy con số giá trên hình."}], "asiaSamples": [{"u": "https://www.tiktok.com/@roket_fullhaus/video/7543046598193057042", "k": "@roket_fullhaus", "nuoc": "Malaysia", "nt": "TikTok", "so": "45,4K tim / 1M view", "t": "Quán lẩu nướng buffet Roket Fullhaus (Penang) tự đăng, 61 giây: mở bằng cận nồi lẩu với chữ to 'PORT STEAMBOAT PALING MURAH DEKAT PENANG RM41.69', tiếp là bảng giá đứng của quán (người lớn RM41.69, trẻ em RM23.90, người cao tuổi RM28.90), rồi cảnh quầy tự chọn, nhân viên đổ takoyaki kèm chữ địa chỉ + giờ mở cửa + 'TAKOYAKI UNLIMITED', khay viên thả lẩu.", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu, giá hiện ngay trên hình. Lưu ý không hoàn toàn 'không người': có một cô gái đội khăn lộ mặt đi lấy đồ và ngồi ăn (giống khách/mẫu), nhân viên quầy takoyaki cũng thấy mặt."}, {"u": "https://www.tiktok.com/@sumeragiriau_55/video/7558401226023423243", "k": "@sumeragiriau_55", "nuoc": "Indonesia", "nt": "TikTok", "so": "34K tim / 307K view", "t": "Quán buffet lẩu nướng Sumeragi (Bandung) tự đăng, 61 giây: mở bằng cận đũa gắp trong nồi lẩu với chữ trắng 'ALL YOU CAN EAT TERMURAH MULAI HARGA 88 RIBUAN++' và dòng nhỏ về khuyến mãi mua 4 trả 3; sau đó chỉ là tay cầm từng khay (thịt bò, tôm), chảo takoyaki. Không thấy mặt ai. Mô tả ghi 'từ 88 nghìn rupiah++ tối thiểu 4 người, gói Titanium 155k++ đi 4 trả 3'.", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu. Chữ giá chỉ thấy ở đoạn mở đầu, các khung giữa và cuối không có chữ."}, {"u": "https://www.tiktok.com/@naiphran.official/video/7694992054031568129", "k": "@naiphran.official", "nuoc": "Thái Lan", "nt": "TikTok", "so": "14,9K tim / 637,8K view", "t": "Chuỗi mookata Nai Phran tự đăng, 32 giây: mở bằng cảnh trong quán (nhân viên mang khay thịt ra bàn) với chữ to 'ăn được cả quán! một giá 299.-'; tiếp là bàn đầy món nhìn từ trên xuống, đũa gắp thịt trên chảo nướng, tay lấy kem ở máy; logo quán góc trên phải. Mô tả ghi 'buffet 299 baht net, gồm nước refill và tráng miệng'.", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu, giá hiện trên hình ở đoạn mở đầu. Khung mở đầu có thấy mặt nhân viên và một khách nữ."}]}, {"id": "g9", "branch": "giau", "branchLabel": "Giấu mặt", "group": "Quay quán", "name": "Chỉ đường đến quán", "roles": ["Chủ quán", "Phục vụ", "Quản lý"], "how": "Quay từ xe máy hoặc đi bộ, bắt đầu ở một mốc ai cũng biết, kết thúc ở cửa quán. Chữ ghi tên đường. Ghim lên đầu kênh.", "visual": "Mốc đường, biển hiệu, cửa quán sáng đèn.", "audio": "Lồng tiếng chỉ đường, hoặc tiếng đường phố cộng nhạc.", "emotion": "Yên tâm, thấy dễ đi.", "vnNote": "Một video là đủ, quán nào cũng nên có.", "aladdinTags": ["Tất cả cơ sở"], "vnSamples": [{"k": "@cala.buffetlaunuo", "t": "buffet lẩu nướng, 24,9K follow. Video ghim 115,1K view: mấy giây đầu chỉ đường từ ngã ba, phần còn lại giới thiệu quầy buffet và giá", "u": "https://www.tiktok.com/@cala.buffetlaunuo/video/7651210938913230098"}, {"k": "@khoi_nuongthanhoa", "t": "nướng lẩu than hoa Bắc Ninh. Video ghim 78,4K view: trọn 29 giây là cảnh đường, bắt đầu từ cổng chào phường", "u": "https://www.tiktok.com/@khoi_nuongthanhoa/video/7627388688959360264"}], "douyinSamples": [{"u": "https://www.douyin.com/video/7652568727023641979", "k": "@陈哈哈的重庆锅", "ku": "https://www.douyin.com/user/MS4wLjABAAAANXqVNl7vLOUzAsoh-nQDu52nBa4GEWQ4hyACyG85_Sk_c5LUh43oPnF20tEI3sld", "kfl": "544", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "15 tim", "t": "Cầm máy đi dọc đường, không có người dẫn: ngã tư có vạch qua đường, chữ hồng to '第二条路线 go go go' (tuyến đường thứ hai), rồi đoạn đường dưới gầm cầu cạn dẫn tới quán. Dài 66 giây.", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu giấu mặt nhất của g9 nhưng ít tim."}, {"u": "https://www.douyin.com/video/7606630100264109754", "k": "@于都醉三江火锅店", "ku": "https://www.douyin.com/user/MS4wLjABAAAAcrNF7aLc9CyhtX-EL1EASEvk_xw19HZZWZT8LdTb-Zyy44eA3pyB_YNzpbtsFsFl", "kfl": "1677", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "21 tim", "t": "Bắt đầu trước trung tâm thương mại, phụ đề 'bọn mình mở một quán lẩu ở đây'; máy đi theo sau lưng một người áo đỏ qua phố đi bộ, dưới cầu vượt, tới dãy cửa hàng. Dài 91 giây.", "da_mo": true, "ok": true, "ghi_chu": "Chỉ đúng một phần: có người dẫn đường, đầu video thấy mặt từ xa, phần sau chủ yếu quay sau lưng."}, {"u": "https://www.tiktok.com/@naiwansook.bangyai/video/7586295881574386965", "k": "@naiwansook.bangyai", "nuoc": "Thái Lan", "nt": "TikTok", "so": "5,5K tim / 126,3K view", "t": "Quán mookata Nai Wan Sook chi nhánh Bang Yai chỉ đường cho người không có xe riêng, 65 giây: mở ở sân ga tàu trên cao với chữ 'cách đi'; máy đi sau lưng một cô gái áo hồng qua khu chợ (chữ 'đi thẳng khoảng 50 mét'), tới chỗ bắt xe van trắng dưới cầu cạn, kết ở mặt tiền quán có biển hiệu và sân cỏ đầy khách. Chữ Thái chỉ dẫn từng bước đè giữa hình.", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu. Người dẫn đường chỉ thấy lưng."}], "asiaSamples": [{"u": "https://www.tiktok.com/@yakinikutsuruhashi/video/7146589882297683201", "k": "@yakinikutsuruhashi", "nuoc": "Nhật", "nt": "TikTok", "so": "2,6K tim / 267,3K view", "t": "Quán thịt nướng Yakiniku Tsuruhashi (Osaka), 37 giây: mở bằng HAI nữ nhân viên đeo khẩu trang đứng trước cổng soát vé với chữ 'JR鶴橋駅 中央口 ここからスタート！'; máy đi sau lưng hai người mặc áo quán qua ngõ chợ có mái (chữ vàng 'tới Matsumoto Kiyoshi thì rẽ phải đi thẳng'), ra phố thịt nướng, kết là đi vào trong quán.", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu. Sửa mô tả: là 2 nhân viên chứ không phải 1; khung mở đầu thấy mặt (có khẩu trang), còn lại chỉ thấy lưng."}, {"u": "https://www.tiktok.com/@bumisemboja/video/7610063237396188437", "k": "@bumisemboja", "nuoc": "Indonesia", "nt": "TikTok", "so": "2K tim / 60K view", "t": "Nhà hàng Bumi Semboja (Bogor) trả lời bình luận hỏi đường, 77 giây: mở bằng mặt tiền quán với chữ 'HOW TO GET TO BUMI SEMBOJA from Stasiun Bogor (naik angkot)'; sau đó là cảnh quay góc nhìn người đi đường: vạch sang đường trước ga, xe angkot xanh, các đoạn phố. Ảnh bình luận của fan dán suốt video ở giữa trái, phụ đề lời đọc từng chữ ở dưới. Mô tả có giá angkot / Grab.", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu. Sửa mô tả: các khung đã xem không có ai được máy đi theo, chỉ là cảnh đường phố quay theo góc nhìn người đi."}]}, {"id": "l1", "branch": "lo", "branchLabel": "Lộ mặt", "group": "Chủ quán, quản lý", "name": "Check var bếp, kiểm tra đột xuất", "roles": ["Chủ quán", "Quản lý"], "how": "Một người cầm máy đi theo, hoặc người kiểm tự cầm máy. Vào bếp không báo trước: mở tủ, cân lại định lượng, hỏi nhân viên. Cuối video có kết luận đạt hay chưa, thưởng hay phạt.", "visual": "Mặt chủ và phản ứng của nhân viên, tủ lạnh mở ra, cái cân, bếp cuối giờ.", "audio": "Lời thoại thật giữa chủ và nhân viên, tiếng bếp. Không phủ nhạc dày.", "emotion": "Tin vì quán tự soi mình, hồi hộp xem có lỗi không, vui vì nhân viên giật mình.", "vnNote": "Chủ trẻ đừng diễn kiểu sếp đi tuần. Hỏi han và tự tay làm cùng thì người xem mới quý.", "aladdinTags": ["Tian Long", "WUFU", "BTQM"], "vnSamples": [{"k": "@vinhtongtianlong.aladdin", "t": "“Kiểm tra bất ngờ bếp cơ sở Vincom Bà Triệu, anh em check var” 434,9K view. Tổng bếp trưởng chuỗi tự cầm máy, mở tủ mát, cân lại định lượng, cuối chụp cùng anh em bếp", "u": "https://www.tiktok.com/@vinhtongtianlong.aladdin/video/7525750605642583303"}, {"k": "@conglefnb", "t": "lẩu Baoyu, 22,7K follow. “Kiểm tra line Baoyu” 372,9K view: người sáng lập kiểm quầy, nếm món", "u": "https://www.tiktok.com/@conglefnb/video/7638893131353705749"}, {"k": "@monuong.fnb", "t": "chuỗi Mơ Nướng, 58,1K follow. “Check var bếp Mơ Âu Cơ cuối giờ!” 18,5K view, dài hơn 5 phút, có người cầm máy đi theo chủ", "u": "https://www.tiktok.com/@monuong.fnb/video/7715779443695914247"}], "douyinSamples": [{"u": "https://www.douyin.com/video/7655677309537537318", "k": "@桐湾大院老张", "ku": "https://www.douyin.com/user/MS4wLjABAAAAmW_bvDtgR69mJfw_azqkhXzov-oe8UpR_gq15f4RjNc", "kfl": "3142", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "916 tim", "t": "Máy cầm tay đi theo chủ quán (áo trắng đầu bếp, đeo mic cài áo) vào bếp kiểm đột xuất: đứng soi đĩa món vừa ra lò, mở tủ lạnh kiểm nguyên liệu rồi hỏi đầu bếp hầm bao lâu; phụ đề trắng/vàng to giữa hình theo lời nói.", "da_mo": true, "ok": true, "ghi_chu": "Quán món Đồng Lư (quán ăn), không phải nướng/lẩu; dài 2:29."}, {"u": "https://www.douyin.com/video/7715380096411979008", "k": "@老胡-蛮涮创始人", "ku": "https://www.douyin.com/user/MS4wLjABAAAAA1Bd-ZlTl4FmI8ER0HjWAOe3C02Q0BS8aEhdycD1hk4EfI6Eqrc9wkCM-BtwPk3j", "kfl": "65,2K", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "861 tim", "t": "Người quay đi sau lưng nhà sáng lập chuỗi lẩu buffet (áo đen) vào chi nhánh: đứng cạnh bồn rửa hỏi nhân viên đội mũ trùm tóc, rồi ra quầy đồ ăn chất vấn nhân viên đeo khẩu trang; chữ đỏ viền trắng to trên đầu hình.", "da_mo": true, "ok": true, "ghi_chu": "Lẩu buffet nhỏ; dài 4:09; kênh làm đều loạt 'đột kích kiểm chi nhánh'. Khung hình thứ 3 (80%) không tải được, chỉ nhìn rõ 2 thời điểm."}, {"u": "https://www.douyin.com/video/7656060293597122213", "k": "@做餐饮的雪儿姐", "ku": "https://www.douyin.com/user/MS4wLjABAAAATNPMYXE1hngP6SSQNTuEXprBOqydsibY6ZzMelUafsaf4fn3PxjonuivWVK_V0YY", "kfl": "5255", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "543 tim", "t": "Bà chủ trẻ (váy hồng) nói trước cửa quán rồi vào quán lẩu xiên que: đeo mũ trùm tóc + khẩu trang đứng cạnh các cô nhân viên đang xếp xiên ở quầy, cuối video ngồi bàn nói chuyện với quản lý; phụ đề trắng, từ khóa vàng.", "da_mo": true, "ok": true, "ghi_chu": "Lẩu xiên que; dài 2:53."}], "asiaSamples": [{"u": "https://www.tiktok.com/@kai_paiboonkaiyang/video/7654994358504049941", "k": "@kai_paiboonkaiyang", "nuoc": "Thái Lan", "nt": "TikTok", "so": "12,1K tim / 224,6K view", "t": "Chủ quán gà nướng Paiboon (Sing Buri) kiểm tra đột xuất tủ lạnh trong bếp, 137 giây: mở bằng cận các hộp nhựa dán nhãn trong tủ; sau đó chủ quán đội mũ lưới, đeo tạp dề sọc mở tủ mát lấy đồ ra xem rồi quay sang nói thẳng vào máy, thỉnh thoảng có chữ Thái vàng to đè trên đầu (vd 'vấn đề sẽ giảm').", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu, chủ lộ mặt rõ. Mô tả cũ chỉ nói cận cảnh tủ, thiếu phần chủ quán lộ mặt nói."}, {"u": "https://www.tiktok.com/@arisceo6/video/7698286260045106448", "k": "@arisceo6", "nuoc": "Thái Lan", "nt": "TikTok", "so": "4,2K tim / 151,1K view", "t": "Nữ chủ quán món Isan 'Pa Khao' (Bangkok) áo phông trắng, 108 giây: ngó qua ô cửa bếp, nói thẳng vào máy ở hành lang (sau lưng có nhân viên đeo khẩu trang), vào bếp nóng đứng xem đầu bếp đội mũ trùm tóc đang làm, cuối video đứng trong bếp nhận xét. Các khung đã xem không có chữ đè trên hình.", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu."}, {"u": "https://www.tiktok.com/@jhonniaresto/video/7655196140756897042", "k": "@jhonniaresto", "nuoc": "Indonesia", "nt": "TikTok", "so": "552 tim / 57,1K view", "t": "Nữ chủ quán Jhonnia Karaoke & Resto (đội khăn xanh, áo hoa) xuống bếp, 90 giây: mở từng khay gia vị ở quầy inox, nếm thử rồi quay sang nói với nhân viên, chỉ cách cất đồ, cuối video đứng trước hai thau bún / mì so cái nào đạt. Nhãn 'Behind the kitchen' góc trên trái, phụ đề lời thoại ở dưới có tô nền từ khóa.", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu. Nhân viên chỉ thấy lưng / một phần ở mép hình."}]}, {"id": "l2", "branch": "lo", "branchLabel": "Lộ mặt", "group": "Chủ quán, quản lý", "name": "Chủ kể chuyện mở quán, tiền nong", "roles": ["Chủ quán"], "how": "Chủ vừa làm vừa nói, hoặc ngồi ngay tại quán cuối ngày tính sổ. Câu đầu tiên phải có một con số. Người cầm máy hỏi đỡ lời.", "visual": "Mặt chủ ở tuyến đầu (đứng bếp, bê món), cuốn sổ, tờ bill, quán phía sau lưng.", "audio": "Giọng thật của chủ, giọng địa phương, tiếng quán làm nền.", "emotion": "Thương, nể, muốn ủng hộ. Người cùng nghề tò mò con số.", "vnNote": "Than ế thì 50 video mới nên có 1. Kể bằng việc đang làm, không ngồi tự sự trau chuốt.", "aladdinTags": ["BTQM (Storytelling)"], "vnSamples": [{"k": "@178grill_nuongthanhoa", "t": "nướng than hoa Hải Phòng, 1.846 follow. “Hành trình từ bỏ công việc bàn giấy về mở quán nướng” 56K view. Người mặc áo bếp đứng trước quán nói vào máy, xen cảnh món và bàn ghế", "u": "https://www.tiktok.com/@178grill_nuongthanhoa/video/7518389365740031239"}], "douyinSamples": [{"u": "https://www.douyin.com/video/7670150749033204342", "k": "@小青总的火锅创业经历", "ku": "https://www.douyin.com/user/MS4wLjABAAAAdlamXiBlSJGRxXiMIW69YtOoTSLGuTLgg83AamN6Hh2TtiOta-1L1ihGCg7Jl1CR", "kfl": "892", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "599 tim", "t": "Chủ quán lẩu 9x đứng trước cổng quán nói vào máy, rồi ngồi ở bàn lẩu trong sân quán (đèn lồng, bàn ghế tre) kể chuyện bỏ 1,5 triệu tệ mở quán, doanh thu từ 30 nghìn tệ/ngày tụt còn 4–5 nghìn; máy đặt cố định ngang ngực, phụ đề trắng nhỏ.", "da_mo": true, "ok": true, "ghi_chu": "Dài 2:03, một người nói suốt; cả kênh là chuyện khởi nghiệp quán lẩu."}, {"u": "https://www.douyin.com/video/7715263872538817893", "k": "@在吉林开甜品融合餐厅的小晗", "ku": "https://www.douyin.com/user/MS4wLjABAAAACGQbKDvgYXL2xiaxnCjSSeg7okvizDiym5Zv57Dc58Vyb6jzB78YhqvzBttegADk", "kfl": "", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "540 tim", "t": "Cô chủ đội mũ nồi ngồi ở bàn trong quán cầm điện thoại đọc số: đầu tư hơn 300 nghìn tệ, hôm nay bán hơn 300 tệ, trừ nguyên liệu điện nước còn bao nhiêu; giữa video đứng ở quầy thu ngân chỉ đồ trong quán; máy đặt cố định, phụ đề trắng + số tiền tô vàng.", "da_mo": true, "ok": true, "ghi_chu": "Quán ăn kiêm đồ ngọt (không phải nướng/lẩu); dài 1:50."}, {"u": "https://www.douyin.com/video/7715409546693162319", "k": "@叁口鱻重庆鱼火锅", "ku": "https://www.douyin.com/user/MS4wLjABAAAAOZJcMxs5hytPOprAlnZHFlYa3FQJJPKJ-BsBmmhEvpYaUrZ0V8ki-5A78dQzp6Q9", "kfl": "67", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "379 tim", "t": "Hai anh em chủ quán lẩu cá (dân xây dựng chuyển sang) kể chuyện mở quán ế: cảnh quán vắng với bể cá, cận nồi lẩu cá, kết bằng cảnh hai người ngồi vỉa hè ban đêm chắp tay xin góp ý; chữ vàng to 'người mới làm ăn uống – hai anh em'.", "da_mo": true, "ok": true, "ghi_chu": "Lời kể là chính, mặt chủ quán chỉ thấy rõ ở đoạn cuối; dài 1:37."}], "asiaSamples": [{"u": "https://www.tiktok.com/@reika_kitamatsu/video/7676778030907346196", "k": "@reika_kitamatsu", "nuoc": "Nhật", "nt": "TikTok", "so": "1,2K tim / 168,4K view", "t": "Nữ quản lý (mẹ đơn thân) quán thịt nướng Kitamatsu ở Kobe ngồi ở bàn trong quán nhìn thẳng máy, một khung hình duy nhất suốt 50 giây: chữ trắng to trên đầu đổi theo từng khoản, mở bằng '7月の売り上げ 発表', rồi 'Coca-Cola 75.000 yên', 'tiền điện 130.000 yên', cuối là 'doanh thu tháng 7: 5 triệu yên'.", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu. Người nói là quản lý được giao quán (theo tiểu sử kênh), không phải chủ sở hữu."}, {"u": "https://www.tiktok.com/@nasiayammewangi/video/7438963451973668114", "k": "@nasiayammewangi", "nuoc": "Malaysia", "nt": "TikTok", "so": "2,5K tim / 108K view", "t": "Kênh quán cơm gà Nasi Ayam Mewangi (Kuala Lumpur) kể chuyện bỏ 70 nghìn ringgit mở một quán, 66 giây: một người đàn ông đội mũ lưỡi trai, đeo tạp dề đen đứng trước tủ treo gà quay nói vào máy ở đầu và cuối video; xen giữa là cảnh quán đang chạy (bàn xếp hộp cơm, chặt gà, khuân bàn ghế ra sân trung tâm thương mại). Phụ đề từng chữ in hoa trắng ở giữa hình.", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu. Mô tả cũ SAI: không phải nhóm người đứng trong mặt bằng trống đang sửa mà là một người lộ mặt nói trong quán đang hoạt động, xen cảnh bếp. Không xác minh được người nói là chủ hay nhân viên."}, {"u": "https://www.tiktok.com/@lomtaokan/video/7715759748037086484", "k": "@lomtaokan", "nuoc": "Thái Lan", "nt": "TikTok", "so": "432 tim / 15K view", "t": "Quán mookata Lom Tao (Kanchanaburi), 51 giây: một cô gái tóc dài áo trắng ngồi ở bàn ngoài sân quán buổi tối nói thẳng vào máy, có lúc ngồi cạnh một chàng trai áo trắng đỏ cùng trả lời; chữ Thái màu hồng viền trắng hiện từng cụm giữa hình (vd 'tiền thuê mặt bằng'). Mô tả ghi 'từng bỏ vốn 500K, bán tốt nhất chỉ được chừng này?'.", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu. Sửa mô tả: chữ trên hình màu hồng chứ không phải vàng; ở 4 khung đã xem không thấy con số '3.000.-' như mô tả cũ."}]}, {"id": "l3", "branch": "lo", "branchLabel": "Lộ mặt", "group": "Chủ quán, quản lý", "name": "Xử lý khách chê tại bàn, trả lời bình luận", "roles": ["Chủ quán", "Quản lý"], "how": "Người cầm máy quay chủ đứng tại bàn nói chuyện với khách (xin phép khách, che mặt khách nếu cần). Hoặc dán ảnh bình luận lên đầu video rồi trả lời bằng cảnh thật. Chuyện dài thì chia phần 1, phần 2.", "visual": "Mặt chủ, món đang bị chê, rồi cảnh chứng minh: cắt lại miếng thịt, cân lại, mở bếp cho xem.", "audio": "Tiếng gốc cuộc nói chuyện, có phụ đề.", "emotion": "Hồi hộp vì xung đột thật, tin vì chủ dám giải thích hoặc nhận lỗi, đứng về phía quán.", "vnNote": "Kiểu lộ mặt có view cao nhất trong đợt tra này: Cala 2,8 triệu, Khói 853K với kênh mới 2.638 follow. Kênh nhỏ cũng làm được.", "aladdinTags": ["BTQM", "WUFU"], "vnSamples": [{"k": "@cala.buffetlaunuo", "t": "buffet lẩu nướng, 24,9K follow. “Đây là hiểu lầm lớn nhất của Cala” 2,8 triệu view: người của quán lộ mặt đứng nói chuyện với nhân viên và khách", "u": "https://www.tiktok.com/@cala.buffetlaunuo/video/7641199280572747024"}, {"k": "@khoi_nuongthanhoa", "t": "nướng lẩu than hoa Bắc Ninh, mới 2.638 follow. “Khách đòi tháo ống hút khói ra…” 853,1K view: người của quán đứng tại bàn khách. Kênh làm thành loạt “Khách chê… và cái kết”", "u": "https://www.tiktok.com/@khoi_nuongthanhoa/video/7712822159931903239"}], "douyinSamples": [{"u": "https://www.douyin.com/video/7660370481299834758", "k": "@刘无双火锅馆（四川峨眉山）官方号", "ku": "https://www.douyin.com/user/MS4wLjABAAAAfRLE23UpvXpHAIt_plfMutMUj27_Qq_a632eruHqB0jPEVvd3jGpGvHtT-HX-LVR", "kfl": "2844", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "321 tim", "t": "Ông chủ quán lẩu (áo đen, mic cài áo) đứng trong quán cầm điện thoại đọc từng đánh giá xấu rồi ngẩng lên trả lời thẳng vào máy: xin lỗi trước, giải thích về bò Angus, nhà cung cấp ba chỉ bò; máy cố định ngang ngực, phụ đề trắng.", "da_mo": true, "ok": true, "ghi_chu": "Dài 1:00, đúng kiểu trả lời đánh giá xấu bằng video."}, {"u": "https://www.douyin.com/video/7715020043382664186", "k": "@海哥·聊餐饮", "ku": "https://www.douyin.com/user/MS4wLjABAAAAnzAkvJuoYfi6X0sP58EVPOtbKpRA9L3PRAoC78yyfsMqxX2bzrOtJRgE-CFcwrTv", "kfl": "90,7K", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "267 tim", "t": "Ông chủ ngồi ghế đẩu trước dãy sạp nướng đêm (bạt đỏ), cầm điện thoại kể lại đầu đuôi một vụ khách khiếu nại và cách quán xử lý (hoàn đơn, liên hệ lại khách); máy cố định, phụ đề trắng viền đen.", "da_mo": true, "ok": true, "ghi_chu": "Kênh chủ thương hiệu nướng 吴小海 kiêm nói chuyện nghề; kể lại vụ việc, không quay cảnh xử lý tại bàn. Dài 1:06."}, {"u": "https://www.douyin.com/video/7714628457610883752", "k": "@江边小坐餐饮人容姐官方账号", "ku": "https://www.douyin.com/user/MS4wLjABAAAAKb_K3fMuQq6KBb6eXQUwK67yPFz7btoVSbnZAi2yD98", "kfl": "", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "212 tim", "t": "Bà chủ quán ăn sân vườn ven sông (áo khoác nâu) đứng giữa sân quán, ảnh chụp đánh giá xấu dán góc trên phải, vừa đi vừa trả lời từng ý 'món quá bình thường', cuối video chắp tay 'tôi xin lỗi bạn'; quay toàn thân, khách ngồi ăn phía sau.", "da_mo": true, "ok": true, "ghi_chu": "Quán gà quê/tiệc mổ lợn (quán ăn); dài 2:24."}], "asiaSamples": [{"u": "https://www.tiktok.com/@chokdeethai_medan/video/7521708409608047928", "k": "@chokdeethai_medan", "nuoc": "Indonesia", "nt": "TikTok", "so": "147,2K tim / 3,9M view", "t": "Quán mookata buffet Chokdee Thai (Medan), 79 giây, một khung hình: nam nhân viên đeo kính mặc đồng phục đỏ đứng trước tự giới thiệu tên rồi xin lỗi khách và quán, ba người khác (một áo vàng khoác đen, một đồng phục đỏ, một khăn đen) đứng sau; ảnh video của khách dán góc trên trái, phụ đề lời xin lỗi chữ trắng nhỏ ở giữa hình.", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu (xin lỗi khách chê). Người xin lỗi là nhân viên ('karyawan'), không phải chủ / quản lý."}, {"u": "https://www.tiktok.com/@dinarjakarta/video/7435149343616798007", "k": "@dinarjakarta", "nuoc": "Indonesia", "nt": "TikTok", "so": "49,1K tim / 3,1M view", "t": "Nhà hàng Dinar Seafood (Jakarta), 52 giây: mở bằng đoạn ghép (stitch) video khách chê cá có mùi tanh với chữ 'Mohon Izin Stitch Ya ci'; tiếp là nữ đại diện quản lý đội khăn đứng một mình trước bảng hiệu neon hồng 'Dinar' nói xin lỗi; nửa sau cô đứng giữa bốn nhân viên áo đen cùng chắp tay xin lỗi. Phụ đề lời thoại ở dưới.", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu. Mô tả cũ thiếu cảnh cả nhóm nhân viên chắp tay ở nửa sau."}, {"u": "https://www.tiktok.com/@ypryu_official/video/7623708509263105301", "k": "@ypryu_official", "nuoc": "Nhật", "nt": "TikTok", "so": "1,3K tim / 319,1K view", "t": "Quán thịt nướng YP-ryu (Osaka) đăng video 'đã trả lời về chuyện kia', 89 giây: một đầu bếp nam áo trắng thắt cà vạt, đeo găng đen vừa lọc tảng thịt ở quầy vừa quay sang nói với máy, LỘ MẶT rõ; có đoạn cận tay cắt thịt. Lời nói hiện chữ trắng / nền trắng to giữa hình (vd 'tôi nghĩ chuyện này dễ gây hiểu lầm').", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu, có lộ mặt (mô tả cũ ghi không thấy mặt là sai). Không xác minh được người nói là chủ hay bếp trưởng. Link mở trực tiếp bị TikTok trả 403, phải mở qua trang tìm kiếm; số view giữ theo file cũ vì chỗ đó không hiện view, số tim khớp (1.258)."}]}, {"id": "l4", "branch": "lo", "branchLabel": "Lộ mặt", "group": "Chủ quán, quản lý", "name": "Nhật ký mở chi nhánh, món mới nhiều tập", "roles": ["Chủ quán"], "how": "Mỗi ngày một tập ngắn, đánh số ngày. Chủ nói trước máy xen cảnh công trình và cảnh thử món. Một món mới làm 5–6 tập.", "visual": "Trước và sau của mặt bằng, món thử lần 1, lần 2, ngày khai trương.", "audio": "Giọng chủ, tiếng thi công, tiếng bếp thử món.", "emotion": "Tò mò theo dõi, mong tới ngày mở, thấy mình có phần trong đó.", "vnNote": "Hai kênh ví dụ làm tập dài 3–4 phút, view quanh 30–35K. Có lỗi ngày khai trương thì nhận công khai, thành một tập luôn.", "aladdinTags": ["Long Wang", "WUFU", "Mở cơ sở mới"], "vnSamples": [{"k": "@conglefnb", "t": "“Baoyu chính thức mở bán” 35,6K view, dài gần 3 phút: người sáng lập nói trước máy trong bếp ngày mở bán", "u": "https://www.tiktok.com/@conglefnb/video/7714294675527437589"}, {"k": "@monuong.fnb", "t": "“Ngày đầu tiên mở bán menu món Nhật” 30,4K view, dài 4 phút: chủ nói trước máy rồi đi vào bếp", "u": "https://www.tiktok.com/@monuong.fnb/video/7715436848885058823"}], "douyinSamples": [{"u": "https://www.douyin.com/video/7714342573036730185", "k": "@梅花高", "ku": "https://www.douyin.com/user/MS4wLjABAAAAw-IB5qsEkCGQXCYugZiLi3s2iSd8-5E6WODLg06GvBo", "kfl": "712", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "1.265 tim", "t": "'day2' nhật ký sửa quán lẩu của cậu chủ 00 ở Trường Sa (tiến độ sửa 51%): tự quay mình buổi sáng ở nhà, ngồi gõ laptop giữa kho hàng chất thùng, tối ngồi ăn cơm; nhãn mốc giờ chữ trắng nhỏ giữa hình.", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu đánh số ngày; 3 khung hình xem được là đời sống + kho, chưa thấy cảnh công trình quán. Dài 4:08."}, {"u": "https://www.douyin.com/video/7636353497139285626", "k": "@疆域秘烤（李老板）", "ku": "https://www.douyin.com/user/MS4wLjABAAAANSDXE4QI8lslj-CUoMkdXYd5Vt-gLQWusMnEH_Jpoxo", "kfl": "189,2K", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "599 tim", "t": "Ngày đầu bán thử của quán nướng: người quay bám theo ông chủ từ lúc bước xuống xe, đi chợ đầu mối chọn thịt và rau, vừa đi vừa nói với máy; phụ đề trắng nhỏ, quay cầm tay cận mặt.", "da_mo": true, "ok": true, "ghi_chu": "Cả 3 khung hình ở chợ, chưa vào quán; kênh là hãng gia vị nướng kiêm mở quán nướng. Dài 3:09."}, {"u": "https://www.douyin.com/video/7714263913302330662", "k": "@连志煎烤涮", "ku": "https://www.douyin.com/user/MS4wLjABAAAAdiW8P0mDpoHHGM2QEbz4b_ULooK_4g72hxf-L1Embirx-APGzYEcj0qMoPkaopFq", "kfl": "1012", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "270 tim", "t": "Đếm ngược khai trương quán nướng–lẩu bò cừu: ông chủ (áo khoác nâu, mic cài áo) đứng trước cửa kính quán mới nói với máy, chen cảnh bên trong quán còn bọc ni lông ghế, cuối video hứa mời mọi người ăn thịt; phụ đề trắng.", "da_mo": true, "ok": true, "ghi_chu": "Không đánh số ngày trên hình, là video đếm ngược trước khai trương. Dài 0:58."}], "asiaSamples": [{"u": "https://www.tiktok.com/@miya_hatenko/video/7518324569845910792", "k": "@miya_hatenko", "nuoc": "Nhật", "nt": "TikTok", "so": "12,7K tim / 971,9K view", "t": "Video ngang đặt trong khung dọc (85 giây), chữ to cố định trên đầu '破天荒夫婦の焼肉屋 ついにオープン!!' (quán nướng của hai vợ chồng cuối cùng cũng mở). Ông chủ đội mũ lưỡi trai lộ mặt: đứng họp dặn dàn nhân viên áo đen trước giờ mở, vào bếp làm đồ, rồi ngồi bàn nướng nghe một người trong nghề nhận xét thịt; phụ đề Nhật đỏ/trắng ở đáy.", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu: nhật ký ngày khai trương, chủ quán lộ mặt. Bản TikTok là bản cắt ngắn, bản đầy đủ ở YouTube."}, {"u": "https://www.tiktok.com/@yapsifu5/video/7693524958730800405", "k": "@yapsifu5", "nuoc": "Malaysia", "nt": "TikTok", "so": "718 tim / 19,8K view", "t": "Máy cầm tay quay dọc, cô gái tóc nhuộm áo xanh navy đứng ngay trước sạp thịt quay ngoài vỉa hè nói thẳng vào máy suốt video (108 giây), phụ đề chữ Hoa trắng nhỏ ở giữa; cuối video quay cận tảng thịt quay treo trong tủ kính. Mô tả: 'BK5 开业第一天就被顾客投诉了' (chi nhánh BK5 khai trương ngày đầu đã bị khách phàn nàn).", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu nhật ký mở chi nhánh. Bối cảnh là sạp/tiệm thịt quay vỉa hè chứ không phải nhà hàng có bàn ngồi; không khẳng định được cô là chủ hay nhân viên."}, {"u": "https://www.tiktok.com/@ladyjameskabbabbo/video/7710176017343663367", "k": "@ladyjameskabbabbo", "nuoc": "Thái Lan", "nt": "TikTok", "so": "1,8K tim / 39,2K view", "t": "Mở bằng cảnh bảng gỗ 'LOMTAOKAN – WE'RE OPEN' trước cổng quán, sau đó cô chủ mặc áo bóng chày trắng cầm mic nhỏ đứng trong sân quán mookata nói vào máy, rồi ngồi ghế trong quán kể tiếp; chữ Thái to màu cam/trắng nhảy theo lời (ví dụ 'แต่ก็เสียหายไปหลายหมื่น' – nhưng cũng mất mấy chục nghìn baht).", "da_mo": true, "ok": true, "ghi_chu": "Đúng một phần: chủ quán lộ mặt kể lại hành trình mở quán (từ người thích ăn thành chủ quán), nhưng quán đã mở rồi chứ không phải đang dựng, và video này không đánh số ngày/tập."}]}, {"id": "l5", "branch": "lo", "branchLabel": "Lộ mặt", "group": "Nhân viên, đầu bếp", "name": "Nhân viên, đầu bếp chỉ cách ăn", "roles": ["Đầu bếp", "Phục vụ"], "how": "Đứng tại bàn hoặc quầy, tay làm mẫu, mỗi video một mẹo. Câu mở là lỗi khách hay mắc. Vừa nói vừa nhấc món, không đứng nói suông.", "visual": "Mặt người nói xen cận tay nhúng, nướng. Đặt hai miếng đúng và sai cạnh nhau.", "audio": "Lời nói rõ, tiếng nướng hoặc tiếng sôi làm nền.", "emotion": "Thấy được việc nên lưu lại, tin tay nghề, thèm.", "vnNote": "Chỉ cách làm một món cụ thể thì lên tốt (724K view). Cùng kênh đó, video kiến thức chung như phân biệt loại thịt chỉ hơn 2 nghìn view.", "aladdinTags": ["Tian Long", "GMaster", "Khèn Nướng"], "vnSamples": [{"k": "@ushidou.japanese", "t": "buffet nướng Nhật. “Cách nướng thịt bò mềm ngon” 724K view: nhân viên lộ mặt nói, tay nướng mẫu trên vỉ", "u": "https://www.tiktok.com/@ushidou.japanese/video/7687229214927375623"}, {"k": "@cala.buffetlaunuo", "t": "“Nhúng bò thế này thảo nào chẳng dai” 3.268 view: mở bằng cảnh khách chê bò dai, rồi cận tay nhúng bò", "u": "https://www.tiktok.com/@cala.buffetlaunuo/video/7712108925906177288"}], "douyinSamples": [{"u": "https://www.douyin.com/video/7428882249065483555", "k": "@青白江蜀辣居火锅店", "ku": "https://www.douyin.com/user/MS4wLjABAAAAB1BVk-9ymIIrPTNAexB43TcmE9eBuzzVko8qHHKmveo", "kfl": "241", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "123 tim", "t": "Bà chủ quán lẩu (áo đỏ, mic cài áo) ngồi một mình trước nồi lẩu cay và đĩa sách bò: nói cách ăn, gắp sách bò nhúng vào nồi rồi chấm bát dầu; máy cố định trước bàn, có cảnh cận tay gắp.", "da_mo": true, "ok": true, "ghi_chu": "Không có phụ đề; dài 1:10."}, {"u": "https://www.douyin.com/video/7695314180559256997", "k": "@做潮汕牛肉火锅的小董(金色花园店)", "ku": "https://www.douyin.com/user/MS4wLjABAAAABT8KGzYxf0c6SzeoEqJUTsq9n_uBRdy1Zq-gAcLgExM4j8IJgs97V60VC6nfZdOs", "kfl": "479", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "118 tim", "t": "Ông chủ quán lẩu bò Triều Sán (áo đen) bưng hai đĩa thịt đi về phía máy trong quán, cắt sang cận cảnh tay thái bò tươi trên thớt, kết bằng cận bát sa tế + cần tây chấm thịt nhúng 8 giây; phụ đề trắng.", "da_mo": true, "ok": true, "ghi_chu": "Dài 0:41, nửa giới thiệu quán nửa chỉ cách nhúng."}, {"u": "https://www.douyin.com/video/7480180894616030501", "k": "@是杉", "ku": "https://www.douyin.com/user/MS4wLjABAAAA3K33hhj2jH8GklNydxWCpmKRCs5qdq4X4jsl6HD-67ui4KEPxGOFVlod4QriJ9kC", "kfl": "17,8K", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "58 tim", "t": "Bà chủ quán nướng (vest đen, tóc ngắn) ngồi ở bàn nướng trong quán chỉ cách ăn: gắp thịt chấm muối khô, giơ bát wasabi mài tươi lên máy, cận cảnh dãy bát sốt và thịt nướng; phụ đề trắng viền đen.", "da_mo": true, "ok": true, "ghi_chu": "Tim thấp; dài 1:20. Kênh bà chủ quán nướng 焱釜杉 (Nam Ninh)."}], "asiaSamples": [{"u": "https://www.tiktok.com/@yakinikugoryu0406/video/7676846036379372820", "k": "@yakinikugoryu0406", "nuoc": "Nhật", "nt": "TikTok", "so": "3.720 tim (không xem được số view)", "t": "Nam nhân viên áo đồng phục đen của quán Shinya Yakiniku Goryu lộ mặt, đứng trong bếp cầm kẹp gắp miếng lưỡi bò dày nói vào máy (106 giây), xen cảnh cận miếng lưỡi trên vỉ than tròn, cuối video anh cười vẫy tay chào; phụ đề lời nói trắng viền đen giữa hình ('自分で焼くじゃないですか', '厚切のタン', '美味しいです'). Mô tả: 'タンの焼き方講座' (bài giảng cách nướng lưỡi).", "da_mo": true, "ok": true, "ghi_chu": "Video thay cho @yakiniku_king_official (không lộ mặt). Đúng kiểu: nhân viên lộ mặt chỉ cách nướng. Anh đứng trong bếp nói với máy chứ không đứng cạnh bàn khách; kênh này đã có 1 video ở l9. Mở qua trang tìm kiếm nên chỉ đọc được số tim."}, {"u": "https://www.tiktok.com/@yakiniku_ichigyu/video/7234840771508161810", "k": "@yakiniku_ichigyu", "nuoc": "Nhật", "nt": "TikTok", "so": "14,8K tim / 811K view", "t": "Phần lớn video (33 giây) quay cận bếp nướng trên bàn: đĩa lòng bò, miếng lòng trên vỉ, chữ trắng viền đỏ to ('ホルモンの焼き方', '裏返したら…', ghi chú '※倍速再生'); đoạn cuối nam nhân viên áo bếp trắng lộ mặt, cười, cầm đĩa lòng đã nướng, chữ 'はい出来ました' (xong rồi đây).", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu, nhưng mặt nhân viên chỉ xuất hiện ở đoạn cuối, phần chỉ cách nướng là cận tay và vỉ."}, {"u": "https://www.tiktok.com/@mhimhi.shabugrill/video/7660402936740171026", "k": "@mhimhi.shabugrill", "nuoc": "Indonesia", "nt": "TikTok", "so": "2,1K tim / 95,8K view", "t": "Nữ nhân viên đội khăn đen, đồng phục đen tạp dề đỏ, lộ mặt, đứng nói vào máy rồi dẫn đi từng khu trong quán buffet lẩu nướng (117 giây): bàn nhận khay, quầy đồ nhúng tự chọn, quầy nước; máy cầm tay đi theo, chữ trắng nhỏ ở đáy hình.", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu. Sửa mô tả cũ: cô đứng và dẫn đi quanh quán chứ không ngồi tại bàn; ở 3 thời điểm xem không thấy dòng chữ 'Tutorial Makan… Untuk Pemula' trên hình."}]}, {"id": "l6", "branch": "lo", "branchLabel": "Lộ mặt", "group": "Nhân viên, đầu bếp", "name": "Tiểu phẩm nhân viên quán", "roles": ["Phục vụ", "Quản lý"], "how": "Kịch bản 30–60 giây, quay trong quán, mặc đồng phục. Tình huống phải xảy ra ở bàn ăn hoặc trong bếp và có món của quán trong khung.", "visual": "Mặt người diễn, đồng phục, không gian quán.", "audio": "Lời thoại diễn, nhạc nền, tiếng hiệu ứng.", "emotion": "Vui, nhớ mặt nhân viên.", "vnNote": "View dễ có nhưng khách chưa chắc tới. Trong cùng Long Wang: kênh tiểu phẩm (làm năm 2023) cao nhất 1,2 triệu, kênh POV của Diễm cao nhất 14,6 triệu. Hai kênh làm ở hai thời điểm khác nhau nên chỉ để tham khảo.", "aladdinTags": ["Cẩn trọng Traffic giả"], "vnSamples": [{"k": "@lauhap.longwangg", "t": "Long Wang, 12,1K follow. “Tiểu phẩm cùng với khách hàng” 1,2 triệu view, đăng tháng 9/2023, dài gần 2 phút", "u": "https://www.tiktok.com/@lauhap.longwangg/video/7281128842318695682"}, {"k": "@anhtraimonuong", "t": "kênh phụ của chuỗi Mơ Nướng. “Khi được hỏi ai đẹp trai nhất Mơ Nướng 2” 218,7K view: clip theo trend, nhân viên chỉ nhau, không có món trong khung", "u": "https://www.tiktok.com/@anhtraimonuong/video/7665696216050617618"}], "douyinSamples": [{"u": "https://www.douyin.com/video/7668180670615920554", "k": "@北串先生·东北烧烤融合菜官方号", "ku": "https://www.douyin.com/user/MS4wLjABAAAAVnexaUvl2g4zqD_iXBv2kea2BqV3FQdeZTi792Wp0qY", "kfl": "4680", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "654 tim", "t": "Tiểu phẩm trong quán nướng Đông Bắc: ông quản lý đứng trước hàng nhân viên họp đầu ca, hỏi từng cậu 'mấy giờ đến', mấy nhân viên trẻ đứng xếp hàng trước cửa phòng riêng pha trò; phụ đề trắng, từ khóa đỏ.", "da_mo": true, "ok": true, "ghi_chu": "Nhân viên mặc đồ thường, không đồng phục; dài 0:31."}, {"u": "https://www.douyin.com/video/7644087602949469546", "k": "@东三少的佳姐💗", "ku": "https://www.douyin.com/user/MS4wLjABAAAAo3OuYXXLng186M_ir3eL3KmG3ctx_oWXqiUHosSyBwk", "kfl": "11,8K", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "159 tim", "t": "Hai nam nhân viên áo ba lỗ đen cơ bắp pha trò trước quầy mì gói / quầy nước của quán buffet: gồng cơ quay lưng về máy, rồi nhảy múa trước quầy; quay toàn thân, không chữ.", "da_mo": true, "ok": true, "ghi_chu": "Kênh của người quán (hashtag 店员整活), không phải kênh chính thức; dài 0:56."}, {"u": "https://www.douyin.com/video/7650374335034679946", "k": "@王一锅自助小火锅", "ku": "https://www.douyin.com/user/MS4wLjABAAAAFrxLJGLI9t6JYeWK6jUNYoRV-stEWFA0uq579KcNRlw", "kfl": "", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "132 tim", "t": "Tiểu phẩm 'ông chủ về rồi': cậu nhân viên đồng phục đen chữ vàng ngồi lên đùi ông chủ, ôm cổ làm nũng trước dãy tủ lạnh và biển quán nướng; phụ đề trắng lồng quảng cáo suất 2 người 78 tệ.", "da_mo": true, "ok": true, "ghi_chu": "Hài kèm bán suất ăn; quán nướng 金在希 / lẩu buffet. Dài 1:12."}], "asiaSamples": [{"u": "https://www.tiktok.com/@kaneng_mookata/video/7660110300699528469", "k": "@kaneng_mookata", "nuoc": "Thái Lan", "nt": "TikTok", "so": "282,4K tim / 8,5M view", "t": "Máy cầm tay quay cận mặt lần lượt từng người trong quán mookata ngoài trời buổi tối (61 giây): nữ nhân viên áo polo vàng đồng phục mặt mếu giả khóc, một cô áo thường (in chữ MC JEANS) cũng mếu, rồi hai nhân viên áo vàng ngồi cạnh nhau một người khóc một người nhìn. Không có chữ trên hình; mô tả mỉa 'các em làm việc rất hạnh phúc'.", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu hài nhân viên quay trong quán. Lưu ý có một người không mặc đồng phục; là trò diễn mếu máo chứ không có cốt truyện."}, {"u": "https://www.tiktok.com/@tengneung27/video/7604160772339502357", "k": "@tengneung27", "nuoc": "Thái Lan", "nt": "TikTok", "so": "250K tim / 2,4M view", "t": "Quay ngoài sân quán mookata buổi tối (53 giây): nhân viên tạp dề vàng cười toe diễn với một cô khách – đón khách, đứng cạnh bàn lúc khách xem thực đơn, rồi chắp tay chào; chữ trắng cố định trên đầu 'POV: หัวหน้าสั่ง เวลาคุยกับลูกค้า ให้ทำหน้าตามีความสุข' (quản lý dặn nói chuyện với khách phải làm mặt vui).", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu tiểu phẩm POV của nhân viên."}, {"u": "https://www.tiktok.com/@harettevf7g/video/7263079878616960263", "k": "@harettevf7g", "nuoc": "Nhật", "nt": "TikTok", "so": "254,5K tim / 8,6M view", "t": "Máy đặt ở vị trí khách ngồi (25 giây): nữ nhân viên tóc nhuộm xám, áo đồng phục xanh đậm, bước tới rồi quỳ cạnh bàn nói với 'khách' như đang nhận món, cầm sổ; phụ đề hồng nhỏ giữa hình ('あの〜', '…でよろしかったですか?', 'お連れのお客様の顔も'). Mô tả: #居酒屋あるある.", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu hài 'aruaru' quán nhậu. Sửa mô tả cũ: ở 3 thời điểm xem không thấy cảnh nghe điện thoại ở hành lang hay băng chữ đỏ; tiêu đề trang ghi '能力高すぎて恐ろしい居酒屋バイトの記憶力' (trí nhớ đáng sợ của nhân viên làm thêm)."}]}, {"id": "l7", "branch": "lo", "branchLabel": "Lộ mặt", "group": "Nhân viên, đầu bếp", "name": "Một ngày làm việc, lộ mặt", "roles": ["Phục vụ", "Đầu bếp"], "how": "Nhân viên tự quay hoặc nhờ người quay hộ. Kể theo mốc giờ hoặc theo từng vị trí việc trong ca.", "visual": "Mặt nhân viên, bữa cơm ca, lúc đông khách nhất, lúc tan ca.", "audio": "Giọng kể của nhân viên, tiếng quán.", "emotion": "Gần gũi, thương, quý quán có nhân viên vui vẻ.", "vnNote": "Bản lộ mặt của kiểu POV một ngày đi làm. Hợp với nhân viên có duyên nói.", "aladdinTags": ["WUFU (Hoàng Anh)", "Long Wang"], "vnSamples": [{"k": "@utbongdaily58", "t": "quán nướng, 2.121 follow. “Một ngày làm nhân viên ở Thèm Nướng của Bông” 13,7K view sau chưa đầy một ngày đăng. Lộ mặt, làm thu ngân rồi phục vụ, có người quay hộ", "u": "https://www.tiktok.com/@utbongdaily58/video/7716165626804374791"}], "douyinSamples": [{"u": "https://www.douyin.com/video/7634717363258422644", "k": "@QQQ", "ku": "https://www.douyin.com/user/MS4wLjABAAAAgRIToMMYK2hv1whMvyMoFO41uho0OcuNSRb5QXz5WjXTQFUYh6ZdteOZXPyrtCU4", "kfl": "3518", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "851 tim", "t": "Vlog bếp của một đầu bếp trẻ tóc nhuộm vàng, áo bếp đen: máy đặt cố định trong bếp inox quay cậu chuẩn bị đồ, cân nguyên liệu, lấy khay ra lò; phụ đề trắng nhỏ kiểu tự sự.", "da_mo": true, "ok": true, "ghi_chu": "Bếp nhà hàng (không rõ loại quán); kênh cá nhân đầu bếp. Dài 2:12."}, {"u": "https://www.douyin.com/video/7651210155154481394", "k": "@五张五花肉火锅铺-高级牛马张翩", "ku": "https://www.douyin.com/user/MS4wLjABAAAAUuSwup3DPp6Z3HZLNXgVYdjbmY1YLH6OMDBXBndC0LY", "kfl": "2172", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "271 tim", "t": "'Hôm nay tôi làm phục vụ': người quay bám sát một nam nhân viên áo trắng tạp dề trong quán lẩu, đẩy xe đồ ăn, đứng cạnh bàn hỏi khách vị có vừa không; phụ đề trắng viền đen.", "da_mo": true, "ok": true, "ghi_chu": "Máy quay sát nên mặt nhân viên chỉ lộ một phần; khung 45% và 75% trùng nhau (chỉ nhìn rõ 2 thời điểm). Dài 1:03."}, {"u": "https://www.douyin.com/video/7706115048687551737", "k": "@阿Sue的厨房", "ku": "https://www.douyin.com/user/MS4wLjABAAAAEuH4A-EsMeahf2tlncbYRNIBMaA-tmIPnczP5S6-0h8", "kfl": "1391", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "187 tim", "t": "Vlog đi làm của nữ phụ bếp sinh năm 2004: cảnh che ô đi làm, máy đặt cố định quay cô (áo đen, mũ trùm tóc, khẩu trang) sơ chế đồ trong bếp, có đoạn chèn khung quảng cáo món bán chạy của quán.", "da_mo": true, "ok": true, "ghi_chu": "Đeo khẩu trang suốt đoạn trong bếp; dài 1:50."}], "asiaSamples": [{"u": "https://www.tiktok.com/@michaelkong1994/video/7698620991353736468", "k": "@michaelkong1994", "nuoc": "Singapore (người đăng từ Malaysia)", "nt": "TikTok", "so": "1.127 tim / 45,3K view", "t": "Nam nhân viên Haidilao Singapore tự quay một ngày đi làm (129 giây): ngồi xe buýt đi làm, tay đeo găng đen mở tủ đông, tự cầm máy quay mặt lúc ăn cơm nhân viên trong quán (mốc giờ '11:16am'), cận khay đồ chiên, ăn bữa chiều ('4:00pm'), cuối ngày bấm máy chấm công ('10:00pm'). Phụ đề tiếng Trung trắng viền đen ở dưới, nhạc nền DJ.", "da_mo": true, "ok": true, "ghi_chu": "Video thay cho @yakiniku_nakata (không lộ mặt); lấy từ nhóm giấu mặt (mh_A g4) vì người quay lộ mặt rõ. Đúng kiểu vlog một ngày làm việc có mốc giờ; phần lớn thời lượng là đi làm, ăn cơm nhân viên, hậu cần, ít cảnh phục vụ khách."}, {"u": "https://www.tiktok.com/@bonus_suki/video/7681989250555858197", "k": "@bonus_suki", "nuoc": "Thái Lan", "nt": "TikTok", "so": "14,3K tim / 369,7K view", "t": "Chữ vàng cố định trên đầu '1 วันของพนักงานโบนัสสุกี้' (1 ngày của nhân viên Bonus Suki) kèm dòng trắng đổi theo việc: cận tay xếp chai nước chấm 'chuẩn bị bàn', cận khay bánh hấp vừa chín, rồi nhân viên áo cam đội mũ cúi lau bàn 'dọn bàn gọn gàng' (40 giây).", "da_mo": true, "ok": true, "ghi_chu": "Đúng một phần: đúng dạng 'một ngày của nhân viên' nhưng chủ yếu là cận tay và đồ, mặt nhân viên chỉ thoáng thấy lúc cúi lau bàn; mô tả bài đăng lồng quảng cáo khuyến mãi. Sửa mô tả cũ: ở 3 thời điểm xem không thấy cảnh mặt tiền quán."}, {"u": "https://www.tiktok.com/@158mcm/video/7152482079937416450", "k": "@158mcm", "nuoc": "Hàn Quốc", "nt": "TikTok", "so": "91,8K tim / 1,8M view", "t": "Nam nhân viên áo đen đeo găng trắng lộ mặt, quay chính diện trong quán thịt nướng rồi trước cửa quán (34 giây), mặt chán nản; mốc giờ chữ trắng nền đen trên đầu đổi dần 'PM 19:00', 'PM 20:05', 'PM 22:05', phụ đề Hàn + Anh là lời khách nói với cậu ('Pour me some wine', 'Hurry up and pay with mine').", "da_mo": true, "ok": true, "ghi_chu": "Đúng một phần: hình thức là 'một ngày làm thêm' theo mốc giờ, lộ mặt, quay trong quán; nhưng thực chất là tiểu phẩm hài của một creator (kênh 일오팔) chứ không phải vlog ghi lại ngày làm thật – gần với l6."}]}, {"id": "l8", "branch": "lo", "branchLabel": "Lộ mặt", "group": "Người quanh quán", "name": "Người nhà làm nhân vật", "roles": ["Chủ quán"], "how": "Con quay mẹ, vợ quay chồng. Hỏi một câu rồi để người nhà trả lời tự nhiên. Lặp lại thành loạt với cùng một nhân vật.", "visual": "Mặt mẹ hoặc người nhà đang làm, quán đông phía sau.", "audio": "Giọng thật, tiếng cười.", "emotion": "Ấm, thương, quen như người nhà mình.", "vnNote": "Loạt có “Má” của kênh này mới 4 video, đều từ 75K tới 481K view. Người nhà kể và than về chủ quán còn dễ nghe hơn chủ tự kể.", "aladdinTags": ["BTQM (Storytelling)"], "vnSamples": [{"k": "@comphutrungthuanky", "t": "cơm phủ trứng Thuận Ký, 14K follow. “Khách đông nên mẹ của em Phú vui lắm” 481,4K view: mặt Má, phụ đề lời Má, quán đông phía sau", "u": "https://www.tiktok.com/@comphutrungthuanky/video/7711308579684273429"}, {"k": "@comphutrungthuanky", "t": "“Nhờ Má review món cơm” 189,8K view", "u": "https://www.tiktok.com/@comphutrungthuanky/video/7715686768560885013"}], "douyinSamples": [{"u": "https://www.douyin.com/video/7715356723938622153", "k": "@老延炒菜有锅气", "ku": "https://www.douyin.com/user/MS4wLjABAAAAua03fcP03xsqCxoof7hkVAxCBwgp0OeDutEnksyCAA97dJOXOoVhV4LXz1RmtQiJ", "kfl": "", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "1.420 tim", "t": "Con quay bố mẹ (đầu bếp làng) mở quán cơm đầu làng: bố mặc áo bếp xanh đứng chảo thả cá vào dầu, góc trên xuống bàn khách với các đĩa món, khay ba bát mì cừu vừa ra; phụ đề vàng/trắng kể theo lời con.", "da_mo": true, "ok": true, "ghi_chu": "Quán cơm quê (không phải nướng/lẩu); kênh làm đều loạt này. Dài 3:50."}, {"u": "https://www.douyin.com/video/7621114379522089188", "k": "@大鹏家的一米一面", "ku": "https://www.douyin.com/user/MS4wLjABAAAAGqsjqVEGLXpq7KfmHeS6bwrs2YCCPgRrxuAgNoNFyDU13sPElX2aRKwgic8zgy5G", "kfl": "6334", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "516 tim", "t": "Tập 48 loạt '9x về thị trấn mở quán mì với bố mẹ': máy đặt cố định quay người con đeo khẩu trang đứng bếp nấu nước dùng, bố/mẹ đứng quầy gói đồ cho khách, cuối là cận đĩa cơm cầm tay với hai khách đứng sau.", "da_mo": true, "ok": true, "ghi_chu": "Quán mì gia đình; loạt đánh số tập. Dài 2:41."}, {"u": "https://www.douyin.com/video/7629322136787668258", "k": "@胖哥烤得住", "ku": "https://www.douyin.com/user/MS4wLjABAAAApF2E6jVTkJCUQ5goPh8Ka4SIa54eqjVs17mYk0k1GLWGWMGYOujhRzFNF1BvLiKo", "kfl": "213", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "60 tim", "t": "'Bố tôi nướng 30 năm, giờ đến lượt tôi': con trai ngồi trước cửa quán nướng ban đêm nói với máy, chen cảnh ông bố áo đen đứng lò than trở xiên; phụ đề trắng.", "da_mo": true, "ok": true, "ghi_chu": "Đúng ngành nướng nhưng tim thấp; dài 0:55."}], "asiaSamples": [{"u": "https://www.tiktok.com/@sangju.gomtang/video/7547722075910475015", "k": "@sangju.gomtang", "nuoc": "Hàn Quốc", "nt": "TikTok", "so": "6,6K tim / 475,4K view", "t": "Máy đặt cố định trong bếp nấu (43 giây): cô con gái mặc đồ bếp trắng, mũ trùm, khẩu trang, múc và lọc nồi canh xương lớn, phụ đề Hàn trắng giữa hình ('기름과 불순물을'); cuối video cô bỏ khẩu trang, lộ mặt, ngồi ăn gà rán. Mô tả kể hai mẹ con ninh canh 18 tiếng, mẹ 36 năm nghề duyệt mới được.", "da_mo": true, "ok": true, "ghi_chu": "Đúng một phần: nhân vật chính là CON GÁI của chủ quán (kênh '곰탕집딸'), người mẹ chỉ được nhắc trong lời và mô tả, không thấy lên hình ở 4 thời điểm xem; bối cảnh là bếp nấu chứ không phải khu khách ngồi. Không thấy mốc giờ '밤 10:00' ở các thời điểm xem."}, {"u": "https://www.tiktok.com/@samgyetangjibddal/video/7539861454241959175", "k": "@samgyetangjibddal", "nuoc": "Hàn Quốc", "nt": "TikTok", "so": "729 tim / 99,3K view", "t": "Video 16 giây: con gái đội mũ lưỡi trai đen tự quay cận mặt trong quán, hộp chữ vàng '34살 삼계탕집 초보사장' + hộp trắng '오픈한지 3개월차' (chủ quán gà hầm sâm 34 tuổi, mở được 3 tháng); cắt sang cảnh quán lúc còn đống gỗ sửa chữa, cảnh khách ngồi kín bàn chữ '줄 서는 동네 맛집', kết bằng hai mẹ con áp má cười vẫy tay vào máy, người mẹ đeo kính đội mũ bếp.", "da_mo": true, "ok": true, "ghi_chu": "Video dự phòng đưa lên thay @hfzxismail. Hai mẹ con cùng lộ mặt, quán mở cùng mẹ; người kể chính là con gái, mẹ lên hình ở đoạn kết. Số tim khớp, số view không kiểm được trên trang video."}, {"u": "https://www.tiktok.com/@lailatulkhoiriyah.28/video/7425593556024233222", "k": "@lailatulkhoiriyah.28", "nuoc": "Indonesia", "nt": "TikTok", "so": "65,9K tim / 1,6M view", "t": "Máy đặt cố định ngang ngực trong quán mì gà mái tôn (72 giây): cô con gái đội khăn nâu hồng, một tay đeo găng nilon, lộ mặt, chuẩn bị đồ; cắt sang cảnh quầy hàng có một người phụ nữ ngồi sau quầy, rồi cận tay pha mấy ly trà. Không có chữ trên hình; mô tả 'Bagian 70 | Bantu ibuk jualan' (tập 70 – phụ mẹ bán hàng).", "da_mo": true, "ok": true, "ghi_chu": "Đúng một phần: nhân vật chính là con gái phụ mẹ bán, loạt đánh số tập; người mẹ không rõ mặt (người ngồi sau quầy có thể là mẹ, không khẳng định được). Quán là quán nhỏ kiểu warung."}]}, {"id": "l9", "branch": "lo", "branchLabel": "Lộ mặt", "group": "Người quanh quán", "name": "Khách tại bàn: hỏi một câu, quay miếng đầu", "roles": ["Chủ quán", "Phục vụ"], "how": "Xin phép khách trước. Hỏi đúng một câu, quay miếng đầu tiên và phản ứng ngay sau đó. Khách quen thì để họ tự nói vì sao quay lại.", "visual": "Mặt khách lúc ăn miếng đầu, bàn đầy món.", "audio": "Lời thật của khách, tiếng bàn ăn.", "emotion": "Tin vì người thật khen, thèm.", "vnNote": "Chưa tìm được quán nào tự làm kiểu này thành loạt; video khách ăn hiện nay phần lớn do reviewer bên ngoài quay.", "aladdinTags": ["Long Wang (Diễm gặp fan)"], "vnSamples": [], "douyinSamples": [{"u": "https://www.douyin.com/video/7688358147811052800", "k": "@婷姐的创业日记", "ku": "https://www.douyin.com/user/MS4wLjABAAAAM6mp6tm8Kh1UxMFByagz2k-NicoDfSvpHEEAA1W5Qnw", "kfl": "4750", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "1.743 tim", "t": "Bà chủ quán nướng buffet (áo trắng, tóc đuôi ngựa) đi từng bàn trong ngày bán thử hỏi khách 'món thấy thế nào'; nhãn vàng to 'Bàn số 1', mặt khách làm mờ, chen cận cảnh món (chân gà cay) khi khách nhắc tới; phụ đề trắng ghi lời khách kể cả câu chê 'thật sự không ngon'.", "da_mo": true, "ok": true, "ghi_chu": "Quán nướng Hàn buffet 喜三胖 (Bao Đầu); kênh có nhiều kỳ phỏng vấn khách. Dài 1:22."}, {"u": "https://www.douyin.com/video/7493126759714491663", "k": "@刘洋-上海辣些年东北烧烤", "ku": "https://www.douyin.com/user/MS4wLjABAAAA0_uFS6eFUpbgBnyFUSGdHQKGjxX76coWFOEH1GAJPphO8IFT7gPN9-hHftnPB4Su", "kfl": "235,3K", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "185 tim", "t": "'Phỏng vấn ngẫu nhiên khách trong quán – kỳ 3': quay cận một nữ khách đang ngồi bàn ăn (mic cài áo), tay người hỏi chìa mic từ ngoài khung; khách nói đến vì món cá nướng, giơ ngón cái; phụ đề vàng/trắng kèm sticker hoạt hình.", "da_mo": true, "ok": true, "ghi_chu": "Quán nướng Đông Bắc ở Thượng Hải, loạt đánh số kỳ; khung hình đầu (10%) là màn đen chuyển cảnh. Dài 0:25."}, {"u": "https://www.douyin.com/video/7638947335867158129", "k": "@有坤烤肉", "ku": "https://www.douyin.com/user/MS4wLjABAAAAEWtcBaM_IXqbjmNrpTaiUiKalIs1Cy12j2DOUFdQgC8", "kfl": "7753", "nuoc": "Trung Quốc", "nt": "Douyin", "so": "142 tim", "t": "'Phỏng vấn khách kỳ 3' của quán nướng: nữ quản lý áo vest vàng ngồi xuống cạnh bàn một gia đình có em bé, cầm mic hỏi và trêu em bé; sau đó ra dãy bàn ngoài trời cúi hỏi khách khác; máy quay ngang bàn, phụ đề đỏ/trắng.", "da_mo": true, "ok": true, "ghi_chu": "Loạt đánh số kỳ của kênh quán (Ngân Xuyên). Dài 2:44."}], "asiaSamples": [{"u": "https://www.tiktok.com/@asoramit999/video/7534596740821847303", "k": "@asoramit999", "nuoc": "Thái Lan", "nt": "TikTok", "so": "6K tim / 158,6K view", "t": "Một cú máy cầm tay (17 giây) quay cô khách nữ ngồi bàn ngoài trời có bếp mookata, sân quán treo đèn dây; cô cầm đũa, cười nhìn máy trả lời; dòng chữ Thái trắng cố định trên đầu 'ลูกค้ามาจากไหนครับ' (khách từ đâu tới ạ). Mô tả: 'สัมภาษณ์ลูกค้า Ep.1' (phỏng vấn khách tập 1).", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu, rất ngắn và chỉ có một khách."}, {"u": "https://www.tiktok.com/@tidmunzphitsanulok/video/7710559189013122356", "k": "@tidmunzphitsanulok", "nuoc": "Thái Lan", "nt": "TikTok", "so": "1,6K tim / 89,1K view", "t": "Phỏng vấn nhanh nhiều người trong quán mookata (30 giây), mỗi người một cú cận, cầm mic cài áo: chị áo polo cam đeo kính đứng trước quầy ('ชอบสามชั้น' – thích ba chỉ), nam áo đen đứng ('เป็นร้านหมูกระทะที่…'), khách tóc ngắn áo đen ngồi tại bàn ('เนื้อเค้าดี!' – thịt ngon); chữ Thái to trắng/cam ở nửa dưới, logo quán góc trên trái.", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu. Sửa mô tả cũ: không phải chỉ một khách áo đen mà là nhiều người; người áo cam đứng trước quầy có thể là nhân viên chứ không phải khách. Không thấy dòng 'หมูกระทะ พิษณุโลก' ở 3 thời điểm xem."}, {"u": "https://www.tiktok.com/@yakinikugoryu0406/video/7517630507782556946", "k": "@yakinikugoryu0406", "nuoc": "Nhật", "nt": "TikTok", "so": "975 tim / 57,6K view", "t": "Nam nhân viên áo đồng phục đen lộ mặt mở đầu nói vào máy (chữ 'コメント欄が荒れかえってた' – phần bình luận loạn hết cả), rồi cúi xuống cạnh bàn hỏi một khách nữ đang ngồi ăn; mặt khách bị che bằng hình dán hoạt hình; phụ đề trắng giữa hình là câu trả lời ('美味しい', '意外にリピートが多い'), cuối quay bàn có đĩa thịt (60 giây).", "da_mo": true, "ok": true, "ghi_chu": "Đúng kiểu quán tự phỏng vấn khách tại bàn; lưu ý mặt khách bị che sticker, chỉ nhân viên lộ mặt. Ở các thời điểm xem không thấy chữ 'インタビュー' trên hình."}]}];
+    const QA_ITEMS = [{"id": 1, "cat": "hethong", "catLabel": "Toàn hệ thống", "ts": "File 1 | 00:00–00:35", "brand": "Hợp tác TikTok (Nhãn hàng vs MCN)", "q": "Ở vị thế nhãn hàng được TikTok hỗ trợ tốt, nhưng ở vị thế MCN lại bị ép KPI KOC nặng (~5.000 USD/buổi live mới hỗ trợ; kéo từ 0 lên rất khó).", "a": "Duy Muối xác nhận ngưỡng KPI ~5.000 USD/buổi live ở phía MCN và ghi nhận thực tế vận hành.", "takeaway": "Tận dụng lợi thế tài khoản nhãn hàng trực tiếp của Aladdin; không ép nhân sự/KOC non gánh KPI bán hàng ngay từ đầu."}, {"id": 2, "cat": "hethong", "catLabel": "Toàn hệ thống", "ts": "File 2 | 00:15:18–00:18:27", "brand": "Toàn hệ thống (AI vs Giải trí)", "q": "Anh Thuân: Design/Digital Aladdin đã dùng AI triệt để, lo ngại video kiến thức đọc bằng AI đang xâm chiếm làm video giải trí bị đè phân phối?", "a": "TikTok tách 2 luồng traffic độc lập: Giải trí (viral rộng toàn quốc/toàn cầu, giống FB Reels) và Nội dung chất lượng/kiến thức (3–5 phút, ~500–1.000 tim nhưng giữ tệp riêng).", "takeaway": "Yên tâm đầu tư tuyến giải trí/cảm xúc cho A1–A2 mà không lo bị luồng kiến thức AI chiếm mất traffic."}, {"id": 3, "cat": "hethong", "catLabel": "Toàn hệ thống", "ts": "File 2 | 00:18:27–00:21:48", "brand": "Toàn hệ thống (Nhân sự ngại quay)", "q": "Chị Hùng & Anh Thuân: Kênh phụ thuộc nhân vật (chủ lực còn Diễm & Mền Chép/Miền Chép); nhân sự gặp bình luận tiêu cực dễ tụt mood bỏ quay.", "a": "Chuyển sang nhóm Giấu mặt (g1–g9) & Quy trình tay nghề (nhân viên dọn/chạy bàn, bếp có nghề thật) — không cần diễn, không bao giờ cạn đề tài.", "takeaway": "Lập profile thế mạnh từng nhân sự để ghép đúng kiểu (Phục vụ→g1, Bếp→g2, Quản lý→g3)."}, {"id": 4, "cat": "hethong", "catLabel": "Toàn hệ thống", "ts": "File 2 | 00:21:52–00:24:22", "brand": "Digital Ads / Kênh Diễm / Thiên Long", "q": "(a) Mỗi video 1 mục đích, vậy mỗi kênh có nên chỉ làm 1 mục đích? (b) Chạy Ads trên kênh diễn có làm flop video tự nhiên không?", "a": "(a) Không tách kênh theo tầng 5A — chạy chung A1–A3 và A4–A5 trên cùng 1 kênh. (b) Tin đồn Ads làm flop là ảo giác: chỉ rụng khi kênh mới chưa có A1–A3 mà chạy thẳng A4–A5.", "takeaway": "Giữ chung kênh đủ phễu 5A; chỉ dồn 80% Ads vào A3 khi kênh đã có tệp nền A1–A3."}, {"id": 5, "cat": "longwang", "catLabel": "Long Wang & Diễm", "ts": "File 2 | 00:24:25–00:25:49", "brand": "Ra mắt brand mới (WUFU, v.v.)", "q": "Làm sao tận dụng nhân vật hiện có (Diễm) để kéo khi mỗi năm Aladdin ra brand mới?", "a": "Tạo 'Vũ trụ KOL nội bộ': người mạnh kéo người sau, nhân vật Diễm xuất hiện chéo hỗ trợ ngày khai trương/launching brand mới.", "takeaway": "Lên lịch Diễm qua kênh brand mới khi khai trương (kiểu l4, l9)."}, {"id": 6, "cat": "tianlong", "catLabel": "Tian Long & Khèn Nướng", "ts": "File 2 | 00:29:31–00:34:45", "brand": "Khèn Nướng / GMaster / Tian Long", "q": "Nên quay POV hay lộ mặt khi lọc thịt bò (dẻ sườn, lõi vai, lõi cổ, gầu)? Vì sao kênh cắt thịt Thiên Long cũ bị flop khi trộn check-in?", "a": "Lộ mặt hay POV tùy tính cách người quay. Kênh cắt thái thịt nên tách riêng thống nhất 1 kiểu (g2); nối vũ trụ bằng thoại quản lý dặn phần thịt ở đầu clip. Lắp 2–3 góc máy lấy source.", "takeaway": "Nhân rộng mô hình g2 & l1 như @vinhtongtianlong.aladdin đã đạt 434,9K–532,6K view."}, {"id": 7, "cat": "ai_live", "catLabel": "AI & Livestream", "ts": "File 2 | 00:36:53–00:37:55", "brand": "AI & Bắt trend", "q": "Có cắm AI tự động quét trend nóng trực tiếp trên TikTok được không?", "a": "Không. TikTok không cho cắm API; từ khóa trend nằm trong video & bình luận nên vẫn phải có người lướt tìm/xuất data Kalodata, Douchacha nạp vào AI.", "takeaway": "Đăng ký Douyin CCCD VN + Douchacha để nhân sự lọc dữ liệu ngách hàng ngày cho AI."}, {"id": 8, "cat": "hethong", "catLabel": "Toàn hệ thống", "ts": "File 2 | 00:37:57–00:40:00", "brand": "Vận hành (Nhân sự chán quay lặp)", "q": "Nhân sự than ngày nào cũng lặp 1 việc không muốn quay, hoặc đổi người liên tục thì làm sao?", "a": "Tách 1 kênh riêng chuyên Quy trình 1-2-3 (AI edit 100%). Nếu mặc đồng phục giống nhau, chỉ cần quay hook mở đầu mới còn kho thao tác tay chân tái sử dụng.", "takeaway": "Xây kho suột tay chân (g5, g6, quy trình xếp tủ) để AI dựng tự động."}, {"id": 9, "cat": "wufu", "catLabel": "WUFU", "ts": "File 2 | 00:46:03–00:54:57", "brand": "WUFU (Khám 4 kênh, nhân sự & quản lý)", "q": "Nhân sự nghỉ do mâu thuẫn quản lý; thuê ngoài không hiểu brand fail; kênh marketing tự quay review khay 19k–79k; quản lý vest trắng view ~1K bị chê 'khệ khạng' & yếu tâm lý.", "a": "Marketing tự quay review bị thuần quảng cáo mất bản sắc, chỉ nên để react. Quản lý vest trắng hãy tận dụng chính nét 'khệ khạng/khó tính' bằng tuyến đối lập: gắt với nhân viên mới như con thỏ vs hiền lành với khách. Tâm lý qua ~1.000 video mới quen.", "takeaway": "Dừng review lộ liễu trên kênh chính; viết kịch bản đối lập cho quản lý vest trắng."}, {"id": 10, "cat": "wufu", "catLabel": "WUFU", "ts": "File 2 | 00:54:58–01:00:17", "brand": "WUFU / Long Wang (Lẩu tự chọn)", "q": "Chị Hùng hỏi hướng viral cho mô hình lẩu tự chọn mà không nói nhiều sản phẩm, không phụ thuộc nhân vật cố định?", "a": "(1) Thử POV gắn đầu/thanh xe đẩy siêu thị (không lộ mặt, tranh luận hài hước khi nhặt đồ). (2) 'Xe của TikToker' (khi đã có tệp A4–A5, có bảng tick lộ mặt/làm mờ để khách tự quay).", "takeaway": "Triển khai ngay góc POV xe đẩy cho WUFU; giữ 'Xe TikToker' cho giai đoạn có A4–A5."}, {"id": 11, "cat": "wufu", "catLabel": "WUFU", "ts": "File 2 | 01:01:40–01:07:54", "brand": "WUFU Xinh Xỉu (2 nhân viên) & Bếp", "q": "Đánh giá 2 bạn WUFU Xinh Xỉu đóng hài theo kịch bản & bài toán kênh sản xuất ít nhân sự đẹp?", "a": "Có kịch bản nên bị sượng; content hài là khó nhất, AI chưa viết được. Trong 3 tháng tới chuyển sang text + chữ kể chuyện đời thường ('Sinh viên năm 2 chán ở nhà...') và phần nhìn (xếp tủ, nhặt rau).", "takeaway": "Ngừng tiểu phẩm hài sượng; chuyển sang text + quá trình làm việc thật (g4/l7 + g5)."}, {"id": 12, "cat": "btqm", "catLabel": "Bò Tơ Quán Mộc", "ts": "File 2 | 01:14:30–01:20:23", "brand": "Bò Tơ Quán Mộc (BTQM)", "q": "Khách lớn tuổi kỹ tính, bếp nhập Nhà nước xấu/nhạy cảm, setup rau không phải món chính — nên đi concept nào?", "a": "Xem lại Ha Ha Bò Tơ; ưu tiên Storytelling, quay POV góc ra món thành phẩm tới bàn khách (tránh điểm yếu khu bếp) hoặc tạo 1 intro trend đơn giản – lặp lại toàn chuỗi (kiểu quán Thần Tài sinh năm 2000 vái ban Thần Tài). Soi thêm clip ~23k tim trên Douchacha.", "takeaway": "Chốt storytelling + quay POV góc ra món thành phẩm tới bàn khách (g1) + thiết kế 1 intro nhận diện đồng loạt toàn chuỗi BTQM."}, {"id": 13, "cat": "tianlong", "catLabel": "Tian Long & Khèn Nướng", "ts": "File 2 | 01:25:53–01:26:26", "brand": "Chính sách kiểm duyệt VN", "q": "Quay cảnh cắt thịt/máu me như clip mẫu Trung Quốc có bị TikTok Việt Nam đánh vi phạm không?", "a": "Có. TikTok VN kiểm duyệt chặt hơn TQ về máu me/giết mổ (TQ cho gia cầm, cấm lợn/bò).", "takeaway": "Tránh tuyệt đối cảnh máu me/giết mổ; chỉ quay thịt sạch, thao tác lọc nghệ thuật (g2, g5)."}, {"id": 14, "cat": "longwang", "catLabel": "Long Wang & Diễm", "ts": "File 2 | 01:28:23–01:32:30", "brand": "Kênh Diễm (Long Wang)", "q": "Khách thật từ Hưng Yên, Hải Phòng, Bắc Ninh đi 30km tới ăn để gặp Diễm; giọng Tuyết giống Diễm gây tò mò.", "a": "Giữ signature giọng nói & sự bí ẩn (đeo khẩu trang/mặt nạ mèo), tránh dàn dựng lộ. Quay ngay cảnh Diễm bắt gặp fan thật tại quán, xuất hiện khi khai trương, chạy game mật mã ẩn.", "takeaway": "Kết hợp g1 + g3 + l9 (hỏi khách thật tại bàn) & game mật mã đổi hàng tháng."}, {"id": 15, "cat": "btqm", "catLabel": "Bò Tơ Quán Mộc", "ts": "File 2 | 01:39:40–01:46:48", "brand": "BTQM (Tiểu phẩm hài) & Chuyển đổi 0%", "q": "Có nên làm tiểu phẩm hài đầu tư (như Anh Bảy Mới, Mầm Vị Tắm, Ba Ba Chấm) để kéo phễu trên vì TikTok đang 0% chuyển đổi (100% ở FB)?", "a": "Cảnh báo Traffic giả & bẫy thuê Agency 100k follow (quay rất mệt 5 clip/tháng, khách xem xong không nhớ bán gì). Khen kênh quản lý Hoàng Anh tự nhiên.", "takeaway": "Không FOMO theo tiểu phẩm hài đứt kết nối món; đo comment hỏi món/đặt bàn (Traffic thật)."}, {"id": 16, "cat": "ai_live", "catLabel": "AI & Livestream", "ts": "File 2 | 01:46:50–01:50:15", "brand": "Livestream (Bán hàng & Thái thịt)", "q": "Livestream có hiệu quả không? Live thái thịt 30 phút có vi phạm không? Kênh mới bao nhiêu view thì đạt?", "a": "(1) Live chỉ hiệu quả từ A3 trở xuống cho fan cũ theo giờ cố định; ưu tiên live 'thủ thỉ tâm sự' lúc nghỉ ca/xếp đũa. (2) Live thái thịt dính máu dễ ăn gậy nếu kênh chưa định danh chuẩn nhà hàng. (3) Kênh mới 100–200 view là bình thường (giai đoạn dập bọt).", "takeaway": "Triển khai live tâm sự giữ fan A3+; tránh live dao kéo dính máu; kiên trì qua 100–200 view."}, {"id": 17, "cat": "longwang", "catLabel": "Long Wang & Diễm", "ts": "File 2 | 01:50:31–02:00:34", "brand": "Tổng view sụt (30–40tr → 6–7tr) & Long Wang", "q": "Vì sao tổng view sụt dưới 10tr/tháng và kênh mới không bật lên? Kênh Long Wang không view xử lý sao?", "a": "Thiếu tuyến 'Nuôi nhân vật' (Cô dâu 8 tuổi) sau sóng đầu: cho học kỹ năng mới 10 ngày, đi training nhà hàng mới, vai check VSATTP kiểu Haidilao, đổi vai khách hàng. Gửi link/profile để Duy Muối khám & đưa skill tham khảo.", "takeaway": "Thiết kế series nuôi nhân vật dài hơi; gửi đủ danh sách kênh (gồm Long Wang không view) để khám đợt 2."}];
+    const ACTIONS = [{"id": "a1", "prio": "P0", "title": "Tổng hợp danh sách toàn bộ kênh + Profile thế mạnh nhân sự", "detail": "Phân loại rõ ai giỏi giao tiếp vs ai mạnh tay nghề/ngại lộ mặt, kèm link kênh Long Wang không view, gửi vào nhóm chung để Duy Muối khám đợt 2.", "owner": "Lead TikTok / Media", "tag": "g1–g9, l1–l9", "kpi": "100% nhân sự có profile", "ts": "00:20:17, 00:45:08, 01:58:39"}, {"id": "a2", "prio": "P0", "title": "Áp kỷ luật A4–A5 cho kênh Diễm (@thudiemlongwangpnt)", "detail": "Trước mọi CTKM / khai trương 10 ngày phải có 10 content làm nóng, chụp combo, lời mời trực tiếp; quay thêm cảnh Diễm bắt gặp fan thật (l9).", "owner": "Team Long Wang & Diễm", "tag": "g1 + g3 + g8 + l9 (A4–A5)", "kpi": "Tỷ lệ chuyển đổi, khách nhắc từ TikTok", "ts": "00:07:05, 01:30:17, 01:38:39"}, {"id": "a3", "prio": "P0", "title": "Tái cấu trúc ngân sách Ads: dồn 80% vào nhóm A3", "detail": "Đẩy theo thứ tự A3 → A2 → A1 → Người lạ; ngừng chạy thẳng A4–A5 trên kênh mới chưa có tệp A1–A3 nền.", "owner": "Team Digital Ads", "tag": "Phễu 5A (Slide 7)", "kpi": "CPA, Tỷ lệ chuyển đổi", "ts": "00:09:16, 00:21:52"}, {"id": "a4", "prio": "P1", "title": "Mở Douyin CCCD Việt Nam + chạy Douchacha & Kalodata mỗi ngày", "detail": "Xác minh Douyin qua mục mã ảnh CCCD (duyệt 24h); giao nhân sự lọc ngách F&B 24h qua (cả clip ~23K tim) nạp vào AI.", "owner": "Team Content / AI", "tag": "Nghiên cứu A1–A3", "kpi": "Số từ khoá/format mới mỗi tuần", "ts": "00:36:56, 01:18:33–01:22:34"}, {"id": "a5", "prio": "P1", "title": "Nhận bộ Skill AI từ Duy Muối & dựng kho suột >30% mới", "detail": "Quay bổ sung nguồn cảnh cận món bằng điện thoại (g5), nhập hàng (g6), quán đông (g7) để xào video AI không bị quét trùng lặp.", "owner": "Team Media / AI", "tag": "g5, g6, g7 + AI Skill", "kpi": "Sản lượng clip gốc sạch", "ts": "00:00:38, 01:08:25, 01:46:17"}, {"id": "a6", "prio": "P1", "title": "Điều chỉnh 4 tuyến kênh cho WUFU", "detail": "Dừng review bán hàng lộ liễu; chuyển 2 bạn WUFU Xinh Xỉu sang text + chữ kể chuyện; quản lý vest trắng làm tuyến đối lập; thử POV xe đẩy & tách kênh quy trình 1-2-3.", "owner": "Team WUFU", "tag": "g1 (xe đẩy), g5, g8, l1/l7", "kpi": "Lượt xem, tỷ lệ xem hết, tim/lưu", "ts": "00:48:44–00:59:44, 01:05:50"}, {"id": "a7", "prio": "P1", "title": "Tách & nhân rộng kênh chuyên môn bếp (Tian Long & Khèn Nướng)", "detail": "Quay suông lọc/thái bò không cần thoại (g2) + Check var bếp (l1); lắp 2–3 góc máy lấy source vệ tinh; làm clip chỉ cách ăn món cụ thể (l5).", "owner": "Team Tian Long & Khèn Nướng", "tag": "g2, l1, l5, g6", "kpi": "Lượt xem, tỷ lệ xem hết, lượt lưu", "ts": "00:29:31–00:34:45, 01:37:50"}, {"id": "a8", "prio": "P1", "title": "Xây kịch bản 'Nuôi nhân vật' & Game mật mã ẩn O2O", "detail": "Gài tuyến học kỹ năng 10 ngày / đi training cơ sở mới / vai check VSATTP kiểu Haidilao / Diễm đổi vai khách hàng khi khai trương; chạy mật mã ẩn đổi hàng tháng.", "owner": "Brand & Vận hành quán", "tag": "l4, l1, l9 (A4–A5)", "kpi": "Follow, fan cứng, khách đọc mật mã", "ts": "01:28:23, 01:52:57–01:58:21"}, {"id": "a9", "prio": "P2", "title": "Chuẩn hoá BTQM, video chỉ đường ghim đầu kênh & Live tâm sự", "detail": "BTQM đi storytelling + quay POV góc ra món thành phẩm tới bàn khách (g1) + 1 intro trend toàn chuỗi; mỗi cơ sở quay 1 clip g9 chỉ đường ghim đầu kênh; thử live tâm sự A3+; tránh bẫy Agency 100k follow.", "owner": "Team BTQM & Cơ sở", "tag": "g1, g9, l3, l8, g7 + Live A3+", "kpi": "Comment đặt bàn (Traffic thật)", "ts": "01:14:30, 01:40:52, 01:46:50"}];
+
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Render 18 concepts
+    const cGrid = document.getElementById("concept-grid");
+    cGrid.innerHTML = CONCEPTS.map((c, idx) => {
+      const branchBadge = c.branch === "giau"
+        ? '<span class="badge badge-teal">Giấu mặt</span>'
+        : '<span class="badge badge-amber">Lộ mặt</span>';
+      const roleBadges = c.roles.map(r => `<span class="badge">${esc(r)}</span>`).join("");
+      const brandBadges = c.aladdinTags.map(b => `<span class="badge badge-emerald">${esc(b)}</span>`).join("");
+      const vnList = c.vnSamples.map(v => `
+        <li>
+          <strong>${esc(v.k)}</strong>: ${esc(v.t)}
+          ${v.u ? `<a class="sample-link" href="${esc(v.u)}" target="_blank" rel="noopener">Xem video ↗</a>` : ""}
+        </li>
+      `).join("");
+      const douyinList = c.douyinSamples.map(v => `
+        <li>
+          <strong>${esc(v.k)}</strong> (${esc(v.nuoc)} · ${esc(v.nt)} · ${esc(v.so)}): ${esc(v.t)}
+          ${v.ghi_chu ? `<span class="sample-note"> (${esc(v.ghi_chu)})</span>` : ""}
+          ${v.u ? `<a class="sample-link" href="${esc(v.u)}" target="_blank" rel="noopener">Xem video ↗</a>` : ""}
+          ${v.ku ? `<a class="sample-link" href="${esc(v.ku)}" target="_blank" rel="noopener">Xem kênh${v.kfl ? ` (${esc(v.kfl)})` : ""} ↗</a>` : ""}
+        </li>
+      `).join("");
+      const asiaList = c.asiaSamples.map(v => `
+        <li>
+          <strong>${esc(v.k)}</strong> (${esc(v.nuoc)} · ${esc(v.nt)} · ${esc(v.so)}): ${esc(v.t)}
+          ${v.ghi_chu ? `<span class="sample-note"> (${esc(v.ghi_chu)})</span>` : ""}
+          ${v.u ? `<a class="sample-link" href="${esc(v.u)}" target="_blank" rel="noopener">Xem video ↗</a>` : ""}
+        </li>
+      `).join("");
+      const totalSamples = c.vnSamples.length + c.douyinSamples.length + c.asiaSamples.length;
+      return `
+        <article class="concept-card" data-branch="${c.branch}" data-roles="${esc(c.roles.join('|'))}">
+          <div class="concept-head">
+            <h4 class="concept-title">${idx + 1}. [${esc(c.id)}] ${esc(c.name)}</h4>
+            ${branchBadge}
+          </div>
+          <div class="concept-meta">
+            <span class="badge badge-blue">${esc(c.group)}</span>
+            ${roleBadges}
+            ${brandBadges}
+          </div>
+          <div class="concept-block"><strong>Cách quay:</strong> ${esc(c.how)}</div>
+          <div class="concept-block"><strong>Hình ảnh:</strong> ${esc(c.visual)}</div>
+          <div class="concept-block"><strong>Âm thanh:</strong> ${esc(c.audio)}</div>
+          <div class="concept-block"><strong>Cảm xúc:</strong> ${esc(c.emotion)}</div>
+          ${c.vnNote ? `<div class="concept-vn"><strong>Thực tế VN / Aladdin:</strong> ${esc(c.vnNote)}</div>` : ""}
+          ${totalSamples > 0 ? `
+            <details class="samples">
+              <summary>Xem kênh Việt & video mẫu nước ngoài (${totalSamples} mẫu có link bấm trực tiếp)</summary>
+              ${c.vnSamples.length ? `<div class="sample-group-title">Kênh Việt đang làm (${c.vnSamples.length})</div><ul>${vnList}</ul>` : ""}
+              ${c.douyinSamples.length ? `<div class="sample-group-title">Video mẫu Trung Quốc — Douyin (${c.douyinSamples.length})</div><ul>${douyinList}</ul>` : ""}
+              ${c.asiaSamples.length ? `<div class="sample-group-title">Video mẫu TikTok châu Á (${c.asiaSamples.length})</div><ul>${asiaList}</ul>` : ""}
+            </details>
+          ` : ""}
+        </article>
+      `;
+    }).join("");
+
+    document.getElementById("concept-filters").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      document.querySelectorAll("#concept-filters .filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const f = btn.dataset.filter;
+      document.querySelectorAll(".concept-card").forEach(card => {
+        let show = true;
+        if (f === "giau" || f === "lo") show = card.dataset.branch === f;
+        else if (f.startsWith("role:")) {
+          const role = f.slice(5);
+          show = card.dataset.roles.split("|").includes(role);
+        }
+        card.classList.toggle("hidden", !show);
+      });
+    });
+
+    // Render Q&A
+    const qaList = document.getElementById("qa-list");
+    qaList.innerHTML = QA_ITEMS.map(item => `
+      <div class="qa-card" data-cat="${item.cat}">
+        <div class="qa-top">
+          <div>
+            <span class="badge badge-teal">#${item.id} · ${esc(item.brand)}</span>
+          </div>
+          <span class="ts-pill">${esc(item.ts)}</span>
+        </div>
+        <div class="qa-q">Hỏi / Thực trạng: ${esc(item.q)}</div>
+        <div class="qa-a"><strong>Duy Muối giải đáp:</strong> ${esc(item.a)}</div>
+        <div class="qa-takeaway"><strong>Áp dụng:</strong> ${esc(item.takeaway)}</div>
+      </div>
+    `).join("");
+
+    document.getElementById("qa-filters").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      document.querySelectorAll("#qa-filters .filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const cat = btn.dataset.qa;
+      document.querySelectorAll(".qa-card").forEach(card => {
+        card.classList.toggle("hidden", cat !== "all" && card.dataset.cat !== cat);
+      });
+    });
+
+    // Render Actions with localStorage persistence
+    const STORAGE_KEY = "aladdin_duymuoi_recap_actions_v1";
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { saved = {}; }
+
+    const actionList = document.getElementById("action-list");
+    actionList.innerHTML = ACTIONS.map(a => {
+      const prioClass = a.prio === "P0" ? "badge-rose" : (a.prio === "P1" ? "badge-amber" : "badge-blue");
+      const checked = !!saved[a.id];
+      return `
+        <label class="action-item ${checked ? "done" : ""}" data-aid="${a.id}">
+          <input type="checkbox" ${checked ? "checked" : ""} />
+          <div style="flex:1">
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:4px">
+              <span class="badge ${prioClass}">${esc(a.prio)}</span>
+              <span class="action-title" style="font-weight:700; font-size:15px">${esc(a.title)}</span>
+            </div>
+            <div style="font-size:13.5px; color:var(--text-muted); margin-bottom:6px">${esc(a.detail)}</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center">
+              <span class="badge badge-teal">Phụ trách: ${esc(a.owner)}</span>
+              <span class="badge badge-emerald">Áp dụng: ${esc(a.tag)}</span>
+              <span class="badge">KPI: ${esc(a.kpi)}</span>
+              <span class="ts-pill">Nghe lại: ${esc(a.ts)}</span>
+            </div>
+          </div>
+        </label>
+      `;
+    }).join("");
+
+    actionList.addEventListener("change", (e) => {
+      const cb = e.target;
+      if (cb.type !== "checkbox") return;
+      const item = cb.closest(".action-item");
+      const aid = item.dataset.aid;
+      item.classList.toggle("done", cb.checked);
+      saved[aid] = cb.checked;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch {}
+    });
+  </script>
+</body>
+</html>
